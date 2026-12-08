@@ -1,0 +1,1400 @@
+[
+  {
+    "id": "css-display",
+    "slug": "display",
+    "category": "css",
+    "name": "display",
+    "title": "CSS display",
+    "summary": "Xác định cách một phần tử được hiển thị trong layout.",
+    "syntax": "display: <value>;",
+    "description": "Thuộc tính `display` quyết định kiểu hộp (box type) của phần tử, ảnh hưởng trực tiếp đến cách nó tham gia vào layout. Mỗi giá trị cũng thiết lập ngữ cảnh định dạng (block, inline, flex, grid...).",
+    "values": [
+      { "name": "block", "desc": "Chiếm toàn bộ chiều rộng, xuống dòng mới." },
+      { "name": "inline", "desc": "Nằm trong dòng văn bản, không xuống dòng." },
+      { "name": "inline-block", "desc": "Inline nhưng có thể đặt width/height." },
+      { "name": "flex", "desc": "Tạo flex container (block-level)." },
+      { "name": "inline-flex", "desc": "Flex container dạng inline." },
+      { "name": "grid", "desc": "Tạo grid container." },
+      { "name": "contents", "desc": "Loại bỏ chính phần tử khỏi layout, giữ lại con." },
+      { "name": "none", "desc": "Ẩn phần tử hoàn toàn khỏi layout." }
+    ],
+    "examples": [
+      { "title": "Flex container", "language": "css", "code": ".container {\n  display: flex;\n  gap: 12px;\n}" },
+      { "title": "Ẩn phần tử", "language": "css", "code": ".hidden {\n  display: none;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-flex", "css-grid", "css-visibility", "css-position"],
+    "tags": ["layout", "box-model", "display"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-position",
+    "slug": "position",
+    "category": "css",
+    "name": "position",
+    "title": "CSS position",
+    "summary": "Xác định phương thức định vị phần tử trên trang.",
+    "syntax": "position: static | relative | absolute | fixed | sticky;",
+    "description": "Thuộc tính `position` xác định cách phần tử được định vị. Kết hợp với `top`, `right`, `bottom`, `left` và `z-index` để điều khiển vị trí chính xác.",
+    "values": [
+      { "name": "static", "desc": "Mặc định, theo luồng tài liệu bình thường." },
+      { "name": "relative", "desc": "Dịch chuyển so với vị trí ban đầu." },
+      { "name": "absolute", "desc": "Định vị so với tổ tiên gần nhất có position khác static." },
+      { "name": "fixed", "desc": "Định vị so với viewport, cố định khi cuộn." },
+      { "name": "sticky", "desc": "Giống relative cho đến khi đạt ngưỡng cuộn thì trở thành fixed." }
+    ],
+    "examples": [
+      { "title": "Header cố định", "language": "css", "code": ".header {\n  position: sticky;\n  top: 0;\n  z-index: 10;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-z-index", "css-top-right-bottom-left", "css-display"],
+    "tags": ["layout", "positioning"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-top-right-bottom-left",
+    "slug": "top-right-bottom-left",
+    "category": "css",
+    "name": "top / right / bottom / left",
+    "title": "CSS top, right, bottom, left",
+    "summary": "Điều chỉnh vị trí của phần tử được định vị.",
+    "syntax": "top: <length> | <percentage> | auto;",
+    "description": "Các thuộc tính `top`, `right`, `bottom`, `left` xác định khoảng cách từ cạnh tương ứng của phần tử tới cạnh của containing block. Chỉ có tác dụng khi `position` khác `static`.",
+    "values": [
+      { "name": "<length>", "desc": "Giá trị tuyệt đối: px, rem, em, vh..." },
+      { "name": "<percentage>", "desc": "Phần trăm chiều của containing block." },
+      { "name": "auto", "desc": "Trình duyệt tự tính toán (mặc định)." }
+    ],
+    "examples": [
+      { "title": "Đặt vào góc phải trên", "language": "css", "code": ".badge {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-position", "css-z-index"],
+    "tags": ["layout", "positioning"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-z-index",
+    "slug": "z-index",
+    "category": "css",
+    "name": "z-index",
+    "title": "CSS z-index",
+    "summary": "Kiểm soát thứ tự xếp chồng của các phần tử.",
+    "syntax": "z-index: auto | <integer>;",
+    "description": "`z-index` xác định thứ tự vẽ theo trục Z. Chỉ áp dụng cho phần tử có `position` khác `static` (hoặc flex/grid item). Giá trị càng lớn thì nằm càng trên.",
+    "values": [
+      { "name": "auto", "desc": "Thứ tự tự nhiên." },
+      { "name": "<integer>", "desc": "Số nguyên, có thể âm." }
+    ],
+    "examples": [
+      { "title": "Modal nằm trên cùng", "language": "css", "code": ".modal {\n  position: fixed;\n  z-index: 9999;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-position", "css-display"],
+    "tags": ["layout", "stacking", "positioning"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-flex",
+    "slug": "flex",
+    "category": "css",
+    "name": "flex",
+    "title": "CSS flex (shorthand)",
+    "summary": "Rút gọn flex-grow, flex-shrink và flex-basis.",
+    "syntax": "flex: <grow> <shrink> <basis>;",
+    "description": "Thuộc tính `flex` là shorthand của `flex-grow`, `flex-shrink` và `flex-basis`. Giá trị phổ biến: `flex: 1` (chiếm phần còn lại), `flex: auto`, `flex: none`.",
+    "values": [
+      { "name": "flex: 1", "desc": "Tương đương 1 1 0% — co giãn đều." },
+      { "name": "flex: auto", "desc": "Tương đương 1 1 auto." },
+      { "name": "flex: none", "desc": "Tương đương 0 0 auto — không co giãn." },
+      { "name": "flex: 0 1 200px", "desc": "Không phóng to, có thể co, basis 200px." }
+    ],
+    "examples": [
+      { "title": "Chia đều không gian", "language": "css", "code": ".item {\n  flex: 1;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-display", "css-flex-direction", "css-justify-content", "css-align-items"],
+    "tags": ["flexbox", "layout"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-flex-direction",
+    "slug": "flex-direction",
+    "category": "css",
+    "name": "flex-direction",
+    "title": "CSS flex-direction",
+    "summary": "Xác định hướng chính của các flex item.",
+    "syntax": "flex-direction: row | row-reverse | column | column-reverse;",
+    "description": "`flex-direction` thiết lập trục chính (main axis), quyết định hướng xếp các item trong flex container.",
+    "values": [
+      { "name": "row", "desc": "Ngang, từ trái sang phải (mặc định)." },
+      { "name": "row-reverse", "desc": "Ngang, từ phải sang trái." },
+      { "name": "column", "desc": "Dọc, từ trên xuống." },
+      { "name": "column-reverse", "desc": "Dọc, từ dưới lên." }
+    ],
+    "examples": [
+      { "title": "Xếp dọc", "language": "css", "code": ".stack {\n  display: flex;\n  flex-direction: column;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-flex", "css-justify-content", "css-flex-wrap"],
+    "tags": ["flexbox", "layout"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-justify-content",
+    "slug": "justify-content",
+    "category": "css",
+    "name": "justify-content",
+    "title": "CSS justify-content",
+    "summary": "Căn chỉnh các flex/grid item dọc theo trục chính.",
+    "syntax": "justify-content: flex-start | center | flex-end | space-between | space-around | space-evenly;",
+    "description": "`justify-content` phân phối không gian trống dọc theo trục chính của container. Với flex, trục chính phụ thuộc vào `flex-direction`.",
+    "values": [
+      { "name": "flex-start", "desc": "Căn đầu trục (mặc định)." },
+      { "name": "center", "desc": "Căn giữa." },
+      { "name": "flex-end", "desc": "Căn cuối trục." },
+      { "name": "space-between", "desc": "Khoảng cách đều, item đầu/cuối sát cạnh." },
+      { "name": "space-around", "desc": "Khoảng cách đều quanh mỗi item." },
+      { "name": "space-evenly", "desc": "Mọi khoảng cách đều bằng nhau." }
+    ],
+    "examples": [
+      { "title": "Căn giữa ngang", "language": "css", "code": ".toolbar {\n  display: flex;\n  justify-content: center;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-align-items", "css-flex", "css-grid"],
+    "tags": ["flexbox", "grid", "alignment"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-align-items",
+    "slug": "align-items",
+    "category": "css",
+    "name": "align-items",
+    "title": "CSS align-items",
+    "summary": "Căn chỉnh các item dọc theo trục chéo.",
+    "syntax": "align-items: stretch | flex-start | center | flex-end | baseline;",
+    "description": "`align-items` căn chỉnh các flex item theo trục chéo (cross axis), tức vuông góc với `flex-direction`.",
+    "values": [
+      { "name": "stretch", "desc": "Kéo dài để lấp đầy (mặc định)." },
+      { "name": "flex-start", "desc": "Căn đầu trục chéo." },
+      { "name": "center", "desc": "Căn giữa trục chéo." },
+      { "name": "flex-end", "desc": "Căn cuối trục chéo." },
+      { "name": "baseline", "desc": "Căn theo đường cơ sở văn bản." }
+    ],
+    "examples": [
+      { "title": "Căn giữa theo chiều dọc", "language": "css", "code": ".center {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-justify-content", "css-flex", "css-align-self"],
+    "tags": ["flexbox", "alignment"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-flex-wrap",
+    "slug": "flex-wrap",
+    "category": "css",
+    "name": "flex-wrap",
+    "title": "CSS flex-wrap",
+    "summary": "Cho phép các flex item xuống dòng khi không vừa.",
+    "syntax": "flex-wrap: nowrap | wrap | wrap-reverse;",
+    "description": "`flex-wrap` kiểm soát việc các item có được xuống dòng hay không. Mặc định `nowrap` sẽ ép tất cả nằm trên một dòng.",
+    "values": [
+      { "name": "nowrap", "desc": "Không xuống dòng (mặc định)." },
+      { "name": "wrap", "desc": "Xuống dòng từ trên xuống." },
+      { "name": "wrap-reverse", "desc": "Xuống dòng từ dưới lên." }
+    ],
+    "examples": [
+      { "title": "Tags xuống dòng", "language": "css", "code": ".tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-flex-direction", "css-gap"],
+    "tags": ["flexbox", "layout"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-gap",
+    "slug": "gap",
+    "category": "css",
+    "name": "gap",
+    "title": "CSS gap",
+    "summary": "Tạo khoảng cách giữa các item trong flex, grid hoặc multi-column.",
+    "syntax": "gap: <row-gap> <column-gap>;",
+    "description": "`gap` (trước đây là `grid-gap`) thiết lập khoảng cách giữa các hàng và cột. Nhận 1 giá trị (áp dụng cả hai) hoặc 2 giá trị (row, column).",
+    "values": [
+      { "name": "<length>", "desc": "Khoảng cách: px, rem, em, %." },
+      { "name": "normal", "desc": "Khoảng cách mặc định." }
+    ],
+    "examples": [
+      { "title": "Grid với gap", "language": "css", "code": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px 24px;\n}" }
+    ],
+    "browserSupport": "Chrome 84+, Firefox 63+, Safari 14.1+",
+    "related": ["css-flex", "css-grid", "css-grid-template-columns"],
+    "tags": ["flexbox", "grid", "spacing"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-grid",
+    "slug": "grid",
+    "category": "css",
+    "name": "grid",
+    "title": "CSS Grid Layout",
+    "summary": "Hệ thống layout hai chiều mạnh mẽ cho trang web.",
+    "syntax": "display: grid;",
+    "description": "CSS Grid cho phép tạo bố cục theo hàng và cột. Khác với Flexbox (một chiều), Grid được thiết kế cho bố cục hai chiều phức tạp.",
+    "values": [
+      { "name": "grid-template-columns", "desc": "Định nghĩa các cột." },
+      { "name": "grid-template-rows", "desc": "Định nghĩa các hàng." },
+      { "name": "grid-area", "desc": "Đặt item vào một vùng cụ thể." },
+      { "name": "gap", "desc": "Khoảng cách giữa hàng/cột." }
+    ],
+    "examples": [
+      { "title": "Layout 3 cột", "language": "css", "code": ".layout {\n  display: grid;\n  grid-template-columns: 240px 1fr 200px;\n  gap: 20px;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-grid-template-columns", "css-gap", "css-display", "css-flex"],
+    "tags": ["grid", "layout"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-grid-template-columns",
+    "slug": "grid-template-columns",
+    "category": "css",
+    "name": "grid-template-columns",
+    "title": "CSS grid-template-columns",
+    "summary": "Định nghĩa số lượng và kích thước các cột trong grid.",
+    "syntax": "grid-template-columns: <track-list>;",
+    "description": "`grid-template-columns` xác định danh sách track theo chiều ngang. Hỗ trợ `fr`, `px`, `%`, `minmax()`, `repeat()`, `auto`.",
+    "values": [
+      { "name": "1fr", "desc": "Một phần của không gian còn lại." },
+      { "name": "repeat(3, 1fr)", "desc": "3 cột bằng nhau." },
+      { "name": "minmax(200px, 1fr)", "desc": "Tối thiểu 200px, tối đa 1fr." },
+      { "name": "auto", "desc": "Kích thước tự động theo nội dung." }
+    ],
+    "examples": [
+      { "title": "Cột responsive", "language": "css", "code": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-grid", "css-gap", "css-clamp"],
+    "tags": ["grid", "layout", "responsive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-box-sizing",
+    "slug": "box-sizing",
+    "category": "css",
+    "name": "box-sizing",
+    "title": "CSS box-sizing",
+    "summary": "Xác định cách tính width và height của phần tử.",
+    "syntax": "box-sizing: content-box | border-box;",
+    "description": "Mặc định `content-box` nghĩa là width/height chỉ tính nội dung. `border-box` tính cả padding và border, giúp tính toán layout dễ hơn nhiều.",
+    "values": [
+      { "name": "content-box", "desc": "Width = nội dung; padding + border cộng thêm (mặc định)." },
+      { "name": "border-box", "desc": "Width = nội dung + padding + border." }
+    ],
+    "examples": [
+      { "title": "Reset phổ biến", "language": "css", "code": "*, *::before, *::after {\n  box-sizing: border-box;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-width", "css-padding", "css-border"],
+    "tags": ["box-model", "layout"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-width",
+    "slug": "width",
+    "category": "css",
+    "name": "width",
+    "title": "CSS width",
+    "summary": "Đặt chiều rộng của phần tử.",
+    "syntax": "width: <length> | <percentage> | auto;",
+    "description": "`width` đặt chiều rộng vùng nội dung (hoặc tổng width nếu dùng `border-box`). Có thể dùng các đơn vị như px, rem, %, vw, fit-content.",
+    "values": [
+      { "name": "auto", "desc": "Trình duyệt tự tính (mặc định)." },
+      { "name": "100%", "desc": "Bằng 100% chiều rộng của phần tử cha." },
+      { "name": "min-content", "desc": "Rộng nhỏ nhất không làm tràn nội dung." },
+      { "name": "max-content", "desc": "Rộng lớn nhất theo nội dung." },
+      { "name": "fit-content", "desc": "Kết hợp min/max content." }
+    ],
+    "examples": [
+      { "title": "Container có giới hạn", "language": "css", "code": ".container {\n  width: 100%;\n  max-width: 1100px;\n  margin-inline: auto;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-height", "css-max-width", "css-box-sizing"],
+    "tags": ["box-model", "sizing"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-height",
+    "slug": "height",
+    "category": "css",
+    "name": "height",
+    "title": "CSS height",
+    "summary": "Đặt chiều cao của phần tử.",
+    "syntax": "height: <length> | <percentage> | auto;",
+    "description": "`height` đặt chiều cao của phần tử. Đơn vị phổ biến: px, rem, %, vh. Dùng `min-height`/`max-height` để giới hạn.",
+    "values": [
+      { "name": "auto", "desc": "Tự động theo nội dung (mặc định)." },
+      { "name": "100vh", "desc": "Bằng toàn bộ chiều cao viewport." },
+      { "name": "fit-content", "desc": "Cao vừa với nội dung." }
+    ],
+    "examples": [
+      { "title": "Hero full màn hình", "language": "css", "code": ".hero {\n  min-height: 100vh;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-width", "css-box-sizing"],
+    "tags": ["box-model", "sizing"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-max-width",
+    "slug": "max-width",
+    "category": "css",
+    "name": "max-width",
+    "title": "CSS max-width",
+    "summary": "Giới hạn chiều rộng tối đa của phần tử.",
+    "syntax": "max-width: <length> | <percentage> | none;",
+    "description": "`max-width` ngăn phần tử rộng quá một giá trị. Thường dùng với `width: 100%` và `margin-inline: auto` để tạo container responsive.",
+    "values": [
+      { "name": "none", "desc": "Không giới hạn (mặc định)." },
+      { "name": "<length>", "desc": "Giá trị tuyệt đối." },
+      { "name": "<percentage>", "desc": "Phần trăm của phần tử cha." }
+    ],
+    "examples": [
+      { "title": "Container căn giữa", "language": "css", "code": ".container {\n  width: 100%;\n  max-width: 1100px;\n  margin-inline: auto;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-width", "css-margin", "css-min-width"],
+    "tags": ["box-model", "responsive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-min-width",
+    "slug": "min-width",
+    "category": "css",
+    "name": "min-width",
+    "title": "CSS min-width",
+    "summary": "Đặt chiều rộng tối thiểu cho phần tử.",
+    "syntax": "min-width: <length> | <percentage> | auto;",
+    "description": "`min-width` đảm bảo phần tử không hẹp hơn giá trị đã đặt, ngay cả khi nội dung hoặc flex/grid muốn co nhỏ hơn.",
+    "values": [
+      { "name": "auto", "desc": "Giá trị tự động (mặc định)." },
+      { "name": "0", "desc": "Cho phép co về 0 (hữu ích trong flex)." }
+    ],
+    "examples": [
+      { "title": "Sidebar không co quá nhỏ", "language": "css", "code": ".sidebar {\n  min-width: 220px;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-max-width", "css-width"],
+    "tags": ["box-model", "responsive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-margin",
+    "slug": "margin",
+    "category": "css",
+    "name": "margin",
+    "title": "CSS margin",
+    "summary": "Tạo khoảng cách bên ngoài phần tử.",
+    "syntax": "margin: <top> <right> <bottom> <left>;",
+    "description": "`margin` là shorthand của `margin-top`, `margin-right`, `margin-bottom`, `margin-left`. Nhận 1–4 giá trị theo chiều kim đồng hồ. Giá trị `auto` giúp căn giữa theo chiều ngang.",
+    "values": [
+      { "name": "1 giá trị", "desc": "Áp dụng cho cả 4 cạnh." },
+      { "name": "2 giá trị", "desc": "top/bottom, left/right." },
+      { "name": "3 giá trị", "desc": "top, left/right, bottom." },
+      { "name": "4 giá trị", "desc": "top, right, bottom, left." },
+      { "name": "auto", "desc": "Tự động tính (dùng căn giữa)." }
+    ],
+    "examples": [
+      { "title": "Căn giữa khối", "language": "css", "code": ".card {\n  max-width: 600px;\n  margin: 24px auto;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-padding", "css-max-width", "css-box-sizing"],
+    "tags": ["box-model", "spacing"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-padding",
+    "slug": "padding",
+    "category": "css",
+    "name": "padding",
+    "title": "CSS padding",
+    "summary": "Tạo khoảng cách bên trong phần tử, giữa nội dung và viền.",
+    "syntax": "padding: <top> <right> <bottom> <left>;",
+    "description": "`padding` là shorthand của 4 cạnh padding. Khác với margin, padding nằm bên trong phần tử và có thể có nền (background).",
+    "values": [
+      { "name": "1 giá trị", "desc": "Áp dụng cho cả 4 cạnh." },
+      { "name": "2 giá trị", "desc": "top/bottom, left/right." },
+      { "name": "4 giá trị", "desc": "top, right, bottom, left." },
+      { "name": "padding-inline", "desc": "Logical property cho chiều ngang." }
+    ],
+    "examples": [
+      { "title": "Card có padding", "language": "css", "code": ".card {\n  padding: 24px;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-margin", "css-border", "css-box-sizing"],
+    "tags": ["box-model", "spacing"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-border",
+    "slug": "border",
+    "category": "css",
+    "name": "border",
+    "title": "CSS border",
+    "summary": "Đặt đường viền quanh phần tử.",
+    "syntax": "border: <width> <style> <color>;",
+    "description": "`border` là shorthand của `border-width`, `border-style`, `border-color`. Có thể đặt riêng từng cạnh với `border-top`, `border-right`...",
+    "values": [
+      { "name": "<width>", "desc": "Độ dày: px, rem, thin, medium, thick." },
+      { "name": "<style>", "desc": "solid, dashed, dotted, double, none, hidden." },
+      { "name": "<color>", "desc": "Màu viền." }
+    ],
+    "examples": [
+      { "title": "Viền đơn giản", "language": "css", "code": ".box {\n  border: 1px solid #e5e7eb;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-border-radius", "css-box-shadow", "css-padding"],
+    "tags": ["box-model", "border"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-border-radius",
+    "slug": "border-radius",
+    "category": "css",
+    "name": "border-radius",
+    "title": "CSS border-radius",
+    "summary": "Bo góc phần tử.",
+    "syntax": "border-radius: <length> | <percentage>;",
+    "description": "`border-radius` làm tròn các góc của phần tử. Nhận 1–4 giá trị tương ứng 4 góc. Dùng `50%` để tạo hình tròn/ellipse.",
+    "values": [
+      { "name": "<length>", "desc": "Bán kính tuyệt đối, ví dụ 8px." },
+      { "name": "<percentage>", "desc": "Tỷ lệ theo kích thước phần tử." },
+      { "name": "50%", "desc": "Tạo hình tròn (với phần tử vuông)." }
+    ],
+    "examples": [
+      { "title": "Button bo tròn", "language": "css", "code": ".btn {\n  border-radius: 9999px;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-border", "css-box-shadow"],
+    "tags": ["border", "ui"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-box-shadow",
+    "slug": "box-shadow",
+    "category": "css",
+    "name": "box-shadow",
+    "title": "CSS box-shadow",
+    "summary": "Thêm bóng đổ cho phần tử.",
+    "syntax": "box-shadow: <offset-x> <offset-y> <blur> <spread> <color>;",
+    "description": "`box-shadow` thêm một hoặc nhiều bóng cho hộp. Có thể dùng `inset` để tạo bóng bên trong. Kết hợp nhiều bóng bằng dấu phẩy.",
+    "values": [
+      { "name": "offset-x / offset-y", "desc": "Độ dịch chuyển bóng." },
+      { "name": "blur", "desc": "Độ mờ." },
+      { "name": "spread", "desc": "Độ phóng to bóng." },
+      { "name": "inset", "desc": "Bóng nằm bên trong." }
+    ],
+    "examples": [
+      { "title": "Card có bóng", "language": "css", "code": ".card {\n  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-border", "css-border-radius", "css-filter"],
+    "tags": ["ui", "effects"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-background",
+    "slug": "background",
+    "category": "css",
+    "name": "background",
+    "title": "CSS background (shorthand)",
+    "summary": "Rút gọn các thuộc tính nền của phần tử.",
+    "syntax": "background: <color> <image> <position> / <size> <repeat>;",
+    "description": "`background` là shorthand cho `background-color`, `background-image`, `background-position`, `background-size`, `background-repeat`, `background-attachment`, `background-origin`, `background-clip`.",
+    "values": [
+      { "name": "background-color", "desc": "Màu nền." },
+      { "name": "background-image", "desc": "Ảnh hoặc gradient." },
+      { "name": "background-size", "desc": "cover, contain hoặc kích thước cụ thể." },
+      { "name": "background-position", "desc": "Vị trí ảnh nền." },
+      { "name": "background-repeat", "desc": "repeat, no-repeat, repeat-x, repeat-y." }
+    ],
+    "examples": [
+      { "title": "Gradient nền", "language": "css", "code": ".hero {\n  background: linear-gradient(135deg, #6366f1, #4338ca);\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-background-color", "css-background-image", "css-color"],
+    "tags": ["background", "ui"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-background-color",
+    "slug": "background-color",
+    "category": "css",
+    "name": "background-color",
+    "title": "CSS background-color",
+    "summary": "Đặt màu nền cho phần tử.",
+    "syntax": "background-color: <color>;",
+    "description": "`background-color` đặt màu nền. Hỗ trợ hex, rgb/rgba, hsl/hsla, named colors và các từ khóa như `transparent`, `currentColor`.",
+    "values": [
+      { "name": "#rrggbb", "desc": "Mã hex, ví dụ #4f46e5." },
+      { "name": "rgb()", "desc": "rgb(79 70 229) hoặc rgba(... / 0.5)." },
+      { "name": "hsl()", "desc": "hsl(243 75% 59%)." },
+      { "name": "transparent", "desc": "Trong suốt (mặc định)." }
+    ],
+    "examples": [
+      { "title": "Màu nền", "language": "css", "code": ".panel {\n  background-color: #f8fafc;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-background", "css-color"],
+    "tags": ["background", "color"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-background-image",
+    "slug": "background-image",
+    "category": "css",
+    "name": "background-image",
+    "title": "CSS background-image",
+    "summary": "Đặt một hoặc nhiều ảnh/gradient làm nền.",
+    "syntax": "background-image: url('image.jpg') | linear-gradient(...);",
+    "description": "`background-image` đặt ảnh nền. Có thể xếp nhiều lớp bằng dấu phẩy (lớp đầu tiên ở trên cùng) hoặc dùng gradient như `linear-gradient()`, `radial-gradient()`.",
+    "values": [
+      { "name": "url()", "desc": "Đường dẫn tới ảnh." },
+      { "name": "linear-gradient()", "desc": "Gradient tuyến tính." },
+      { "name": "radial-gradient()", "desc": "Gradient tâm." },
+      { "name": "none", "desc": "Không có ảnh nền." }
+    ],
+    "examples": [
+      { "title": "Nhiều lớp nền", "language": "css", "code": ".banner {\n  background-image:\n    linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),\n    url('banner.jpg');\n  background-size: cover;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-background", "css-gradient"],
+    "tags": ["background", "image", "gradient"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-color",
+    "slug": "color",
+    "category": "css",
+    "name": "color",
+    "title": "CSS color",
+    "summary": "Đặt màu cho văn bản.",
+    "syntax": "color: <color>;",
+    "description": "`color` đặt màu chữ. Từ khóa `currentColor` lấy giá trị từ thuộc tính `color` kế thừa, rất hữu ích cho border và icon.",
+    "values": [
+      { "name": "<color>", "desc": "Hex, rgb, hsl, tên màu." },
+      { "name": "currentColor", "desc": "Sử dụng màu chữ hiện tại." },
+      { "name": "inherit", "desc": "Kế thừa từ phần tử cha." }
+    ],
+    "examples": [
+      { "title": "Màu chữ và icon", "language": "css", "code": ".link {\n  color: #4f46e5;\n}\n.link svg {\n  stroke: currentColor;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-background-color", "css-font-family"],
+    "tags": ["color", "typography"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-font-family",
+    "slug": "font-family",
+    "category": "css",
+    "name": "font-family",
+    "title": "CSS font-family",
+    "summary": "Chọn phông chữ cho văn bản.",
+    "syntax": "font-family: 'Inter', sans-serif;",
+    "description": "`font-family` nhận danh sách font theo thứ tự ưu tiên. Trình duyệt dùng font đầu tiên có sẵn. Luôn thêm font dự phòng generic (serif, sans-serif, monospace).",
+    "values": [
+      { "name": "<family>", "desc": "Tên font, đặt trong ngoặc kép nếu có dấu cách." },
+      { "name": "sans-serif", "desc": "Font không chân." },
+      { "name": "serif", "desc": "Font có chân." },
+      { "name": "monospace", "desc": "Font đơn cách (code)." }
+    ],
+    "examples": [
+      { "title": "Stack phổ biến", "language": "css", "code": "body {\n  font-family: 'Inter', system-ui, -apple-system, sans-serif;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-font-size", "css-font-weight", "css-line-height"],
+    "tags": ["typography"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-font-size",
+    "slug": "font-size",
+    "category": "css",
+    "name": "font-size",
+    "title": "CSS font-size",
+    "summary": "Đặt kích thước chữ.",
+    "syntax": "font-size: <length> | <percentage> | <absolute-size> | <relative-size>;",
+    "description": "`font-size` đặt kích thước văn bản. Nên dùng `rem` (tỷ lệ theo root) hoặc `em` để dễ scale và hỗ trợ cài đặt truy cập của người dùng.",
+    "values": [
+      { "name": "px", "desc": "Pixel tuyệt đối." },
+      { "name": "rem", "desc": "Theo font-size của html (thường 16px)." },
+      { "name": "em", "desc": "Theo font-size của phần tử cha." },
+      { "name": "larger / smaller", "desc": "Tương đối theo cha." }
+    ],
+    "examples": [
+      { "title": "Responsive typography", "language": "css", "code": "h1 {\n  font-size: clamp(2rem, 5vw, 3.5rem);\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-clamp", "css-font-family", "css-line-height"],
+    "tags": ["typography"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-font-weight",
+    "slug": "font-weight",
+    "category": "css",
+    "name": "font-weight",
+    "title": "CSS font-weight",
+    "summary": "Đặt độ đậm của chữ.",
+    "syntax": "font-weight: normal | bold | <number>;",
+    "description": "`font-weight` đặt độ dày chữ. Nhận từ khóa (`normal` = 400, `bold` = 700) hoặc số từ 100–900 (dùng với variable font).",
+    "values": [
+      { "name": "normal", "desc": "400." },
+      { "name": "bold", "desc": "700." },
+      { "name": "100–900", "desc": "Thang số, bước 100." },
+      { "name": "bolder / lighter", "desc": "Đậm hơn/nhẹ hơn so với kế thừa." }
+    ],
+    "examples": [
+      { "title": "Tiêu đề đậm", "language": "css", "code": "h1 {\n  font-weight: 800;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-font-family", "css-font-size"],
+    "tags": ["typography"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-line-height",
+    "slug": "line-height",
+    "category": "css",
+    "name": "line-height",
+    "title": "CSS line-height",
+    "summary": "Đặt chiều cao của mỗi dòng văn bản.",
+    "syntax": "line-height: normal | <number> | <length> | <percentage>;",
+    "description": "`line-height` điều chỉnh khoảng cách giữa các dòng. Giá trị không đơn vị (ví dụ 1.5) được khuyến nghị vì nó tỷ lệ theo font-size và kế thừa tốt.",
+    "values": [
+      { "name": "normal", "desc": "Giá trị mặc định của trình duyệt." },
+      { "name": "<number>", "desc": "Hệ số nhân, ví dụ 1.5 (khuyến nghị)." },
+      { "name": "<length>", "desc": "Giá trị tuyệt đối, ví dụ 24px." }
+    ],
+    "examples": [
+      { "title": "Dễ đọc", "language": "css", "code": "p {\n  line-height: 1.6;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-font-size", "css-letter-spacing"],
+    "tags": ["typography", "readability"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-text-align",
+    "slug": "text-align",
+    "category": "css",
+    "name": "text-align",
+    "title": "CSS text-align",
+    "summary": "Căn chỉnh văn bản theo chiều ngang.",
+    "syntax": "text-align: left | right | center | justify;",
+    "description": "`text-align` căn chỉnh nội dung inline bên trong block. Logical properties `start`/`end` tôn trọng hướng viết (RTL/LTR).",
+    "values": [
+      { "name": "left", "desc": "Căn trái." },
+      { "name": "right", "desc": "Căn phải." },
+      { "name": "center", "desc": "Căn giữa." },
+      { "name": "justify", "desc": "Căn đều hai bên." },
+      { "name": "start / end", "desc": "Theo hướng viết." }
+    ],
+    "examples": [
+      { "title": "Căn giữa", "language": "css", "code": ".title {\n  text-align: center;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-text-decoration", "css-line-height"],
+    "tags": ["typography", "alignment"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-text-decoration",
+    "slug": "text-decoration",
+    "category": "css",
+    "name": "text-decoration",
+    "title": "CSS text-decoration",
+    "summary": "Thêm gạch chân, gạch ngang hoặc gạch trên văn bản.",
+    "syntax": "text-decoration: <line> <style> <color>;",
+    "description": "`text-decoration` là shorthand của `text-decoration-line`, `text-decoration-style` và `text-decoration-color`. Thường dùng để bỏ gạch chân mặc định của liên kết.",
+    "values": [
+      { "name": "underline", "desc": "Gạch chân." },
+      { "name": "line-through", "desc": "Gạch ngang." },
+      { "name": "overline", "desc": "Gạch trên." },
+      { "name": "none", "desc": "Không trang trí." }
+    ],
+    "examples": [
+      { "title": "Bỏ gạch chân link", "language": "css", "code": "a {\n  text-decoration: none;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-color", "css-text-align"],
+    "tags": ["typography", "decoration"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-text-transform",
+    "slug": "text-transform",
+    "category": "css",
+    "name": "text-transform",
+    "title": "CSS text-transform",
+    "summary": "Đổi chữ hoa/thường của văn bản.",
+    "syntax": "text-transform: none | capitalize | uppercase | lowercase;",
+    "description": "`text-transform` thay đổi cách hiển thị chữ cái mà không sửa nội dung trong HTML.",
+    "values": [
+      { "name": "none", "desc": "Giữ nguyên." },
+      { "name": "capitalize", "desc": "Viết hoa chữ cái đầu mỗi từ." },
+      { "name": "uppercase", "desc": "Tất cả chữ hoa." },
+      { "name": "lowercase", "desc": "Tất cả chữ thường." }
+    ],
+    "examples": [
+      { "title": "Tiêu đề viết hoa", "language": "css", "code": ".label {\n  text-transform: uppercase;\n  letter-spacing: 0.05em;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-letter-spacing", "css-text-align"],
+    "tags": ["typography"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-letter-spacing",
+    "slug": "letter-spacing",
+    "category": "css",
+    "name": "letter-spacing",
+    "title": "CSS letter-spacing",
+    "summary": "Điều chỉnh khoảng cách giữa các ký tự.",
+    "syntax": "letter-spacing: normal | <length>;",
+    "description": "`letter-spacing` tăng hoặc giảm khoảng cách giữa các chữ cái. Giá trị âm làm chữ khít lại.",
+    "values": [
+      { "name": "normal", "desc": "Khoảng cách mặc định." },
+      { "name": "<length>", "desc": "Ví dụ 0.05em hoặc 2px." }
+    ],
+    "examples": [
+      { "title": "Nhãn cách chữ", "language": "css", "code": ".eyebrow {\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-text-transform", "css-line-height"],
+    "tags": ["typography"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-opacity",
+    "slug": "opacity",
+    "category": "css",
+    "name": "opacity",
+    "title": "CSS opacity",
+    "summary": "Đặt độ trong suốt của phần tử.",
+    "syntax": "opacity: <number>;",
+    "description": "`opacity` nhận giá trị từ 0 (hoàn toàn trong suốt) đến 1 (mờ đục). Ảnh hưởng tới toàn bộ phần tử và con của nó.",
+    "values": [
+      { "name": "0", "desc": "Vô hình nhưng vẫn chiếm chỗ trong layout." },
+      { "name": "0.5", "desc": "Mờ một nửa." },
+      { "name": "1", "desc": "Hoàn toàn mờ đục (mặc định)." }
+    ],
+    "examples": [
+      { "title": "Hiệu ứng hover", "language": "css", "code": ".icon {\n  opacity: 0.6;\n  transition: opacity 0.2s;\n}\n.icon:hover { opacity: 1; }" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-visibility", "css-transition", "css-filter"],
+    "tags": ["effects", "transparency"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-visibility",
+    "slug": "visibility",
+    "category": "css",
+    "name": "visibility",
+    "title": "CSS visibility",
+    "summary": "Kiểm soát việc hiển thị của phần tử.",
+    "syntax": "visibility: visible | hidden | collapse;",
+    "description": "`visibility: hidden` ẩn phần tử nhưng vẫn giữ chỗ trong layout. Khác với `display: none`, phần tử ẩn không nhận sự kiện nhưng vẫn chiếm không gian.",
+    "values": [
+      { "name": "visible", "desc": "Hiển thị (mặc định)." },
+      { "name": "hidden", "desc": "Ẩn nhưng vẫn chiếm chỗ." },
+      { "name": "collapse", "desc": "Ẩn hàng/cột trong bảng." }
+    ],
+    "examples": [
+      { "title": "Ẩn nhưng giữ chỗ", "language": "css", "code": ".ghost {\n  visibility: hidden;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-display", "css-opacity"],
+    "tags": ["display", "effects"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-overflow",
+    "slug": "overflow",
+    "category": "css",
+    "name": "overflow",
+    "title": "CSS overflow",
+    "summary": "Kiểm soát nội dung vượt quá kích thước phần tử.",
+    "syntax": "overflow: visible | hidden | scroll | auto;",
+    "description": "`overflow` xác định hành vi khi nội dung lớn hơn hộp chứa. `auto` thêm thanh cuộn khi cần; `hidden` cắt nội dung.",
+    "values": [
+      { "name": "visible", "desc": "Nội dung tràn ra ngoài (mặc định)." },
+      { "name": "hidden", "desc": "Cắt bỏ phần tràn." },
+      { "name": "scroll", "desc": "Luôn hiện thanh cuộn." },
+      { "name": "auto", "desc": "Thanh cuộn chỉ khi cần." }
+    ],
+    "examples": [
+      { "title": "Hộp cuộn", "language": "css", "code": ".scroll-box {\n  max-height: 300px;\n  overflow-y: auto;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-text-overflow", "css-white-space", "css-max-width"],
+    "tags": ["layout", "scrolling"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-text-overflow",
+    "slug": "text-overflow",
+    "category": "css",
+    "name": "text-overflow",
+    "title": "CSS text-overflow",
+    "summary": "Xử lý văn bản bị cắt do tràn khỏi hộp.",
+    "syntax": "text-overflow: clip | ellipsis;",
+    "description": "`text-overflow: ellipsis` thêm dấu `...` khi chữ bị cắt. Cần kết hợp `white-space: nowrap` và `overflow: hidden` để hoạt động.",
+    "values": [
+      { "name": "clip", "desc": "Cắt ngay tại ranh giới." },
+      { "name": "ellipsis", "desc": "Thêm dấu ba chấm." }
+    ],
+    "examples": [
+      { "title": "Tiêu đề một dòng", "language": "css", "code": ".truncate {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-white-space", "css-overflow"],
+    "tags": ["typography", "text"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-white-space",
+    "slug": "white-space",
+    "category": "css",
+    "name": "white-space",
+    "title": "CSS white-space",
+    "summary": "Kiểm soát cách xử lý khoảng trắng và xuống dòng.",
+    "syntax": "white-space: normal | nowrap | pre | pre-wrap | pre-line;",
+    "description": "`white-space` quyết định có gộp khoảng trắng hay không và có tự xuống dòng hay không. `nowrap` thường dùng cùng `text-overflow: ellipsis`.",
+    "values": [
+      { "name": "normal", "desc": "Gộp khoảng trắng, tự xuống dòng (mặc định)." },
+      { "name": "nowrap", "desc": "Gộp khoảng trắng nhưng không xuống dòng." },
+      { "name": "pre", "desc": "Giữ nguyên khoảng trắng, chỉ xuống dòng khi có newline." },
+      { "name": "pre-wrap", "desc": "Giữ khoảng trắng và tự xuống dòng." },
+      { "name": "pre-line", "desc": "Gộp khoảng trắng, giữ newline, tự xuống dòng." }
+    ],
+    "examples": [
+      { "title": "Không xuống dòng", "language": "css", "code": ".nowrap {\n  white-space: nowrap;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-text-overflow", "css-overflow"],
+    "tags": ["typography", "text"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-cursor",
+    "slug": "cursor",
+    "category": "css",
+    "name": "cursor",
+    "title": "CSS cursor",
+    "summary": "Đặt kiểu con trỏ chuột khi rê qua phần tử.",
+    "syntax": "cursor: pointer | default | text | grab | not-allowed;",
+    "description": "`cursor` thay đổi hình dạng con trỏ. `pointer` nên dùng cho các phần tử có thể click để tạo cảm giác tương tác.",
+    "values": [
+      { "name": "default", "desc": "Mũi tên mặc định." },
+      { "name": "pointer", "desc": "Bàn tay (clickable)." },
+      { "name": "text", "desc": "Con trỏ chữ (I-beam)." },
+      { "name": "grab", "desc": "Bàn tay nắm (kéo thả)." },
+      { "name": "not-allowed", "desc": "Không được phép." },
+      { "name": "wait", "desc": "Đang xử lý." }
+    ],
+    "examples": [
+      { "title": "Button clickable", "language": "css", "code": "button {\n  cursor: pointer;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-hover", "css-user-select"],
+    "tags": ["ui", "interaction"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-user-select",
+    "slug": "user-select",
+    "category": "css",
+    "name": "user-select",
+    "title": "CSS user-select",
+    "summary": "Kiểm soát việc người dùng có thể chọn văn bản hay không.",
+    "syntax": "user-select: auto | none | text | all;",
+    "description": "`user-select: none` ngăn chọn văn bản, hữu ích cho button, icon hoặc UI không muốn bị highlight khi click liên tục.",
+    "values": [
+      { "name": "auto", "desc": "Hành vi mặc định." },
+      { "name": "none", "desc": "Không thể chọn." },
+      { "name": "text", "desc": "Chỉ chọn được văn bản." },
+      { "name": "all", "desc": "Chọn toàn bộ nội dung." }
+    ],
+    "examples": [
+      { "title": "Không chọn nhãn", "language": "css", "code": ".icon-button {\n  user-select: none;\n}" }
+    ],
+    "browserSupport": "All modern browsers (cần prefix ở trình duyệt cũ)",
+    "related": ["css-cursor", "css-hover"],
+    "tags": ["ui", "interaction"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-object-fit",
+    "slug": "object-fit",
+    "category": "css",
+    "name": "object-fit",
+    "title": "CSS object-fit",
+    "summary": "Điều chỉnh cách ảnh/video lấp vào hộp chứa.",
+    "syntax": "object-fit: fill | contain | cover | none | scale-down;",
+    "description": "`object-fit` quyết định cách nội dung thay thế (thường là `<img>` hoặc `<video>`) được resize để vừa với hộp của nó. Thường dùng với `object-position`.",
+    "values": [
+      { "name": "fill", "desc": "Kéo giãn để lấp đầy (mặc định, có thể méo)." },
+      { "name": "contain", "desc": "Giữ tỷ lệ, nằm hoàn toàn trong hộp." },
+      { "name": "cover", "desc": "Giữ tỷ lệ, lấp đầy hộp (có thể cắt bớt)." },
+      { "name": "none", "desc": "Giữ nguyên kích thước gốc." },
+      { "name": "scale-down", "desc": "Nhỏ hơn giữa none và contain." }
+    ],
+    "examples": [
+      { "title": "Ảnh avatar tròn", "language": "css", "code": ".avatar {\n  width: 48px;\n  height: 48px;\n  border-radius: 50%;\n  object-fit: cover;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-width", "css-height", "css-background-image"],
+    "tags": ["image", "responsive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-transform",
+    "slug": "transform",
+    "category": "css",
+    "name": "transform",
+    "title": "CSS transform",
+    "summary": "Biến đổi phần tử: di chuyển, xoay, phóng to, nghiêng.",
+    "syntax": "transform: translate() rotate() scale() skew();",
+    "description": "`transform` áp dụng phép biến đổi hình học cho phần tử mà không ảnh hưởng đến layout. Có thể kết hợp nhiều hàm trong một khai báo.",
+    "values": [
+      { "name": "translate(x, y)", "desc": "Dịch chuyển." },
+      { "name": "rotate(deg)", "desc": "Xoay theo độ." },
+      { "name": "scale(x, y)", "desc": "Phóng to/thu nhỏ." },
+      { "name": "skew(x, y)", "desc": "Nghiêng." },
+      { "name": "none", "desc": "Không biến đổi." }
+    ],
+    "examples": [
+      { "title": "Hover phóng to nhẹ", "language": "css", "code": ".card {\n  transition: transform 0.2s;\n}\n.card:hover {\n  transform: translateY(-4px) scale(1.02);\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-transition", "css-animation"],
+    "tags": ["effects", "animation"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-transition",
+    "slug": "transition",
+    "category": "css",
+    "name": "transition",
+    "title": "CSS transition",
+    "summary": "Tạo hiệu ứng chuyển tiếp mượt khi thuộc tính thay đổi.",
+    "syntax": "transition: <property> <duration> <timing-function> <delay>;",
+    "description": "`transition` cho phép giá trị thuộc tính thay đổi dần dần thay vì tức thời. Thường dùng cho hover, focus, toggle class.",
+    "values": [
+      { "name": "<property>", "desc": "Thuộc tính cần hiệu ứng: all, color, transform..." },
+      { "name": "<duration>", "desc": "Thời lượng: 0.2s, 300ms." },
+      { "name": "<timing-function>", "desc": "ease, linear, ease-in, ease-out, cubic-bezier()" },
+      { "name": "<delay>", "desc": "Độ trễ trước khi bắt đầu." }
+    ],
+    "examples": [
+      { "title": "Nút mượt", "language": "css", "code": ".btn {\n  transition: background-color 0.2s ease, transform 0.1s;\n}\n.btn:hover { transform: translateY(-1px); }" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-animation", "css-transform", "css-hover"],
+    "tags": ["animation", "effects"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-animation",
+    "slug": "animation",
+    "category": "css",
+    "name": "animation",
+    "title": "CSS animation",
+    "summary": "Chạy hoạt ảnh dựa trên @keyframes.",
+    "syntax": "animation: <name> <duration> <timing> <iteration-count>;",
+    "description": "`animation` áp dụng một hoặc nhiều keyframes vào phần tử. Có thể điều khiển số lần lặp, hướng chạy, trạng thái tạm dừng.",
+    "values": [
+      { "name": "<name>", "desc": "Tên @keyframes." },
+      { "name": "<duration>", "desc": "Thời lượng một chu kỳ." },
+      { "name": "iteration-count", "desc": "infinite hoặc số lần." },
+      { "name": "direction", "desc": "normal, reverse, alternate." },
+      { "name": "fill-mode", "desc": "forwards, backwards, both." }
+    ],
+    "examples": [
+      { "title": "Xoay vô hạn", "language": "css", "code": "@keyframes spin {\n  to { transform: rotate(360deg); }\n}\n.spinner {\n  animation: spin 1s linear infinite;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-at-keyframes", "css-transition", "css-transform"],
+    "tags": ["animation", "effects"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-filter",
+    "slug": "filter",
+    "category": "css",
+    "name": "filter",
+    "title": "CSS filter",
+    "summary": "Áp dụng hiệu ứng hình ảnh cho phần tử.",
+    "syntax": "filter: blur() brightness() contrast() grayscale() ...;",
+    "description": "`filter` áp dụng các hiệu ứng như mờ, sáng, tương phản, xám hóa cho phần tử (thường là ảnh). Có thể kết hợp nhiều hàm.",
+    "values": [
+      { "name": "blur(px)", "desc": "Làm mờ." },
+      { "name": "brightness(%)", "desc": "Độ sáng." },
+      { "name": "contrast(%)", "desc": "Độ tương phản." },
+      { "name": "grayscale(%)", "desc": "Chuyển sang xám." },
+      { "name": "drop-shadow()", "desc": "Bóng theo hình dạng alpha." }
+    ],
+    "examples": [
+      { "title": "Ảnh hover sáng lên", "language": "css", "code": ".thumb {\n  filter: grayscale(100%);\n  transition: filter 0.3s;\n}\n.thumb:hover { filter: grayscale(0); }" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-backdrop-filter", "css-opacity", "css-box-shadow"],
+    "tags": ["effects", "image"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-backdrop-filter",
+    "slug": "backdrop-filter",
+    "category": "css",
+    "name": "backdrop-filter",
+    "title": "CSS backdrop-filter",
+    "summary": "Áp dụng hiệu ứng cho vùng nền phía sau phần tử.",
+    "syntax": "backdrop-filter: blur(10px) saturate(150%);",
+    "description": "`backdrop-filter` tạo hiệu ứng (thường là mờ nền) cho khu vực phía sau phần tử, thường dùng cho glassmorphism. Cần nền bán trong suốt để thấy rõ hiệu ứng.",
+    "values": [
+      { "name": "blur()", "desc": "Làm mờ nền sau." },
+      { "name": "brightness()", "desc": "Độ sáng nền." },
+      { "name": "saturate()", "desc": "Độ bão hòa." },
+      { "name": "none", "desc": "Không hiệu ứng." }
+    ],
+    "examples": [
+      { "title": "Glass navbar", "language": "css", "code": ".glass {\n  background: rgba(255, 255, 255, 0.6);\n  backdrop-filter: blur(12px);\n}" }
+    ],
+    "browserSupport": "Chrome 76+, Edge 17+, Safari 9+ (Firefox 103+)",
+    "related": ["css-filter", "css-background-color", "css-opacity"],
+    "tags": ["effects", "ui", "glassmorphism"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-hover",
+    "slug": ":hover",
+    "category": "css",
+    "name": ":hover",
+    "title": "CSS pseudo-class :hover",
+    "summary": "Áp dụng style khi người dùng rê chuột qua phần tử.",
+    "syntax": "selector:hover { ... }",
+    "description": "`:hover` là pseudo-class khớp khi con trỏ nằm trên phần tử. Trên cảm ứng, hành vi có thể khác; hãy kết hợp `:focus-visible` cho bàn phím.",
+    "values": [],
+    "examples": [
+      { "title": "Nút hover", "language": "css", "code": ".btn:hover {\n  background: #4338ca;\n  transform: translateY(-1px);\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-focus-visible", "css-transition", "css-cursor"],
+    "tags": ["pseudo-class", "interaction"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-focus-visible",
+    "slug": ":focus-visible",
+    "category": "css",
+    "name": ":focus-visible",
+    "title": "CSS pseudo-class :focus-visible",
+    "summary": "Style cho phần tử nhận focus qua bàn phím.",
+    "syntax": "selector:focus-visible { outline: 2px solid ...; }",
+    "description": "`:focus-visible` chỉ áp dụng khi focus đến từ bàn phím (Tab), không phải click chuột. Đây là cách hiện đại để tạo focus ring vừa đẹp vừa thân thiện truy cập.",
+    "values": [],
+    "examples": [
+      { "title": "Focus ring", "language": "css", "code": "button:focus-visible {\n  outline: 2px solid #6366f1;\n  outline-offset: 2px;\n}" }
+    ],
+    "browserSupport": "Chrome 86+, Firefox 85+, Safari 15.4+",
+    "related": ["css-hover", "css-outline"],
+    "tags": ["pseudo-class", "accessibility"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-outline",
+    "slug": "outline",
+    "category": "css",
+    "name": "outline",
+    "title": "CSS outline",
+    "summary": "Đường viền ngoài cùng, thường dùng làm focus indicator.",
+    "syntax": "outline: <width> <style> <color>;",
+    "description": "`outline` vẽ đường viền bên ngoài border, không chiếm chỗ trong layout. Thường dùng cho trạng thái focus. Không nên xóa outline mà không thay thế bằng indicator khác.",
+    "values": [
+      { "name": "<style>", "desc": "solid, dashed, dotted..." },
+      { "name": "outline-offset", "desc": "Khoảng cách từ outline tới cạnh phần tử." },
+      { "name": "none", "desc": "Bỏ outline (cẩn thận về truy cập)." }
+    ],
+    "examples": [
+      { "title": "Focus có đệm", "language": "css", "code": "a:focus-visible {\n  outline: 2px solid #4f46e5;\n  outline-offset: 3px;\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-focus-visible", "css-border"],
+    "tags": ["accessibility", "ui"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-before-after",
+    "slug": "::before-::after",
+    "category": "css",
+    "name": "::before / ::after",
+    "title": "CSS pseudo-element ::before và ::after",
+    "summary": "Tạo phần tử giả trước/sau nội dung của phần tử.",
+    "syntax": "selector::before {\n  content: '★';\n}",
+    "description": "`::before` và `::after` tạo các phần tử ảo trong cây render. Bắt buộc phải có thuộc tính `content` (có thể để `content: ''`). Thường dùng để thêm icon, decoration, clearfix.",
+    "values": [
+      { "name": "content", "desc": "Nội dung của pseudo-element (bắt buộc)." }
+    ],
+    "examples": [
+      { "title": "Icon trước link", "language": "css", "code": "a::before {\n  content: '→ ';\n  color: #6366f1;\n}" }
+    ],
+    "browserSupport": "All browsers (dùng :: thay vì : cho pseudo-element thời hiện đại)",
+    "related": ["css-hover", "css-display"],
+    "tags": ["pseudo-element", "content"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-at-media",
+    "slug": "@media",
+    "category": "css",
+    "name": "@media",
+    "title": "CSS at-rule @media",
+    "summary": "Áp dụng CSS khi điều kiện phương tiện được thỏa mãn.",
+    "syntax": "@media (max-width: 768px) { ... }",
+    "description": "`@media` cho phép áp dụng style dựa trên đặc điểm thiết bị: chiều rộng, chiều cao, hướng, độ phân giải, prefers-color-scheme... Là nền tảng của responsive design.",
+    "values": [
+      { "name": "max-width / min-width", "desc": "Chiều rộng viewport." },
+      { "name": "orientation", "desc": "portrait hoặc landscape." },
+      { "name": "prefers-color-scheme", "desc": "dark hoặc light." },
+      { "name": "print", "desc": "Áp dụng khi in." }
+    ],
+    "examples": [
+      { "title": "Responsive + dark mode", "language": "css", "code": "@media (max-width: 768px) {\n  .sidebar { display: none; }\n}\n@media (prefers-color-scheme: dark) {\n  body { background: #0f172a; }\n}" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["css-at-supports", "css-clamp", "css-grid-template-columns"],
+    "tags": ["at-rule", "responsive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-at-keyframes",
+    "slug": "@keyframes",
+    "category": "css",
+    "name": "@keyframes",
+    "title": "CSS at-rule @keyframes",
+    "summary": "Định nghĩa các mốc của hoạt ảnh.",
+    "syntax": "@keyframes name {\n  from { ... }\n  to { ... }\n}",
+    "description": "`@keyframes` định nghĩa các keyframe (mốc) cho animation. Dùng `from`/`to` hoặc phần trăm (0%, 50%, 100%) để mô tả trạng thái trung gian.",
+    "values": [
+      { "name": "from / 0%", "desc": "Trạng thái bắt đầu." },
+      { "name": "to / 100%", "desc": "Trạng thái kết thúc." },
+      { "name": "<percentage>", "desc": "Mốc trung gian." }
+    ],
+    "examples": [
+      { "title": "Fade in", "language": "css", "code": "@keyframes fadeIn {\n  from { opacity: 0; transform: translateY(8px); }\n  to { opacity: 1; transform: none; }\n}\n.box { animation: fadeIn 0.3s ease-out; }" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-animation", "css-transform"],
+    "tags": ["at-rule", "animation"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-at-supports",
+    "slug": "@supports",
+    "category": "css",
+    "name": "@supports",
+    "title": "CSS at-rule @supports",
+    "summary": "Kiểm tra trình duyệt có hỗ trợ một tính năng CSS hay không.",
+    "syntax": "@supports (display: grid) { ... }",
+    "description": "`@supports` (feature query) áp dụng CSS chỉ khi trình duyệt hỗ trợ thuộc tính/giá trị cụ thể. Dùng `not`, `and`, `or` để tạo điều kiện phức tạp.",
+    "values": [
+      { "name": "(prop: value)", "desc": "Điều kiện hỗ trợ." },
+      { "name": "not", "desc": "Phủ định điều kiện." },
+      { "name": "and / or", "desc": "Kết hợp điều kiện." }
+    ],
+    "examples": [
+      { "title": "Fallback cho grid", "language": "css", "code": "@supports (display: grid) {\n  .layout { display: grid; }\n}\n@supports not (display: grid) {\n  .layout { display: flex; }\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-at-media", "css-display"],
+    "tags": ["at-rule", "progressive-enhancement"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-align-self",
+    "slug": "align-self",
+    "category": "css",
+    "name": "align-self",
+    "title": "CSS align-self",
+    "summary": "Ghi đè căn chỉnh của một item riêng trên trục chéo.",
+    "syntax": "align-self: auto | flex-start | center | flex-end | stretch | baseline;",
+    "description": "`align-self` cho phép một flex/grid item tự căn chỉnh khác với giá trị `align-items` chung của container.",
+    "values": [
+      { "name": "auto", "desc": "Kế thừa từ align-items của cha." },
+      { "name": "flex-start", "desc": "Căn đầu trục chéo." },
+      { "name": "center", "desc": "Căn giữa." },
+      { "name": "flex-end", "desc": "Căn cuối trục chéo." },
+      { "name": "stretch", "desc": "Kéo dài lấp đầy." }
+    ],
+    "examples": [
+      { "title": "Một item căn giữa", "language": "css", "code": ".container { display: flex; align-items: flex-start; }\n.special { align-self: center; }" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-align-items", "css-flex", "css-justify-content"],
+    "tags": ["flexbox", "grid", "alignment"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-custom-properties",
+    "slug": "custom-properties",
+    "category": "css",
+    "name": "CSS Custom Properties (--var)",
+    "title": "CSS Custom Properties",
+    "summary": "Định nghĩa và tái sử dụng biến trong CSS.",
+    "syntax": "--main-color: #4f46e5;\ncolor: var(--main-color);",
+    "description": "Custom property (biến CSS) bắt đầu bằng `--` và được dùng qua hàm `var()`. Biến kế thừa theo cây DOM và có thể override theo scope, rất hữu ích cho theme.",
+    "values": [
+      { "name": "--name", "desc": "Khai báo biến." },
+      { "name": "var(--name, fallback)", "desc": "Dùng biến, có giá trị dự phòng." }
+    ],
+    "examples": [
+      { "title": "Theme màu", "language": "css", "code": ":root {\n  --brand: #4f46e5;\n}\n.btn {\n  background: var(--brand, #6366f1);\n}" }
+    ],
+    "browserSupport": "All modern browsers (IE không hỗ trợ)",
+    "related": ["css-var", "css-calc", "css-at-media"],
+    "tags": ["variables", "theme", "modern-css"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-var",
+    "slug": "var",
+    "category": "css",
+    "name": "var()",
+    "title": "CSS hàm var()",
+    "summary": "Truy xuất giá trị của custom property.",
+    "syntax": "var(--name, <fallback>);",
+    "description": "Hàm `var()` thay thế giá trị của biến CSS đã khai báo. Có thể truyền fallback dùng khi biến chưa định nghĩa, thậm chí lồng nhau.",
+    "values": [
+      { "name": "--name", "desc": "Tên biến cần lấy." },
+      { "name": "<fallback>", "desc": "Giá trị dự phòng." }
+    ],
+    "examples": [
+      { "title": "Dùng biến với fallback", "language": "css", "code": ".box {\n  --size: 16px;\n  padding: var(--size, 12px);\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-custom-properties", "css-calc"],
+    "tags": ["variables", "function"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-calc",
+    "slug": "calc",
+    "category": "css",
+    "name": "calc()",
+    "title": "CSS hàm calc()",
+    "summary": "Tính toán giá trị CSS tại runtime.",
+    "syntax": "width: calc(100% - 32px);",
+    "description": "`calc()` thực hiện phép tính +, -, *, / trong CSS. Nhớ có dấu cách ở hai bên toán tử `+` và `-`. Rất hữu ích khi kết hợp đơn vị khác nhau.",
+    "values": [
+      { "name": "+ -", "desc": "Cộng/trừ (bắt buộc có khoảng trắng)." },
+      { "name": "* /", "desc": "Nhân/chia (một toán hạng phải là số)." }
+    ],
+    "examples": [
+      { "title": "Chiều rộng trừ padding", "language": "css", "code": ".content {\n  width: calc(100% - 2rem);\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-clamp", "css-var", "css-custom-properties"],
+    "tags": ["function", "modern-css"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-clamp",
+    "slug": "clamp",
+    "category": "css",
+    "name": "clamp()",
+    "title": "CSS hàm clamp()",
+    "summary": "Giới hạn giá trị trong một khoảng min–max.",
+    "syntax": "clamp(<min>, <preferred>, <max>)",
+    "description": "`clamp()` giữ giá trị trong khoảng từ min đến max, ưu tiên giá trị đề xuất nếu nằm trong khoảng. Thường dùng cho typography responsive mà không cần media query.",
+    "values": [
+      { "name": "<min>", "desc": "Giá trị nhỏ nhất." },
+      { "name": "<preferred>", "desc": "Giá trị ưu tiên, ví dụ 5vw." },
+      { "name": "<max>", "desc": "Giá trị lớn nhất." }
+    ],
+    "examples": [
+      { "title": "Font responsive", "language": "css", "code": "h1 {\n  font-size: clamp(2rem, 5vw, 3.5rem);\n}" }
+    ],
+    "browserSupport": "Chrome 79+, Firefox 75+, Safari 13.1+",
+    "related": ["css-calc", "css-font-size", "css-at-media"],
+    "tags": ["function", "responsive", "modern-css"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-aspect-ratio",
+    "slug": "aspect-ratio",
+    "category": "css",
+    "name": "aspect-ratio",
+    "title": "CSS aspect-ratio",
+    "summary": "Đặt tỷ lệ khung hình cho phần tử.",
+    "syntax": "aspect-ratio: <ratio>;",
+    "description": "`aspect-ratio` đặt tỷ lệ giữa chiều rộng và chiều cao, ví dụ `16 / 9`. Hữu ích cho ảnh, video, card mà không cần padding hack.",
+    "values": [
+      { "name": "16 / 9", "desc": "Tỷ lệ widescreen." },
+      { "name": "1 / 1", "desc": "Hình vuông." },
+      { "name": "auto", "desc": "Tỷ lệ tự nhiên (mặc định)." }
+    ],
+    "examples": [
+      { "title": "Video 16:9", "language": "css", "code": ".video {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n}" }
+    ],
+    "browserSupport": "Chrome 88+, Firefox 89+, Safari 15+",
+    "related": ["css-width", "css-height", "css-object-fit"],
+    "tags": ["sizing", "responsive", "modern-css"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-scroll-behavior",
+    "slug": "scroll-behavior",
+    "category": "css",
+    "name": "scroll-behavior",
+    "title": "CSS scroll-behavior",
+    "summary": "Cuộn mượt khi điều hướng tới anchor.",
+    "syntax": "scroll-behavior: auto | smooth;",
+    "description": "`scroll-behavior: smooth` tạo hiệu ứng cuộn mượt cho các liên kết neo (#id) và API scroll. Dùng `html { scroll-behavior: smooth; }` để áp dụng toàn trang.",
+    "values": [
+      { "name": "auto", "desc": "Cuộn tức thời (mặc định)." },
+      { "name": "smooth", "desc": "Cuộn mượt có animation." }
+    ],
+    "examples": [
+      { "title": "Smooth scrolling", "language": "css", "code": "html {\n  scroll-behavior: smooth;\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-overflow", "css-animation"],
+    "tags": ["scrolling", "ux"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "css-gradient",
+    "slug": "gradient",
+    "category": "css",
+    "name": "gradient",
+    "title": "CSS Gradient",
+    "summary": "Tạo hiệu ứng chuyển màu làm nền.",
+    "syntax": "linear-gradient(direction, color1, color2, ...)",
+    "description": "Gradient là ảnh nền được tạo bằng CSS. `linear-gradient()` chuyển màu theo đường thẳng; `radial-gradient()` chuyển từ tâm ra ngoài; `conic-gradient()` quanh tâm.",
+    "values": [
+      { "name": "linear-gradient()", "desc": "Gradient tuyến tính, có thể kèm góc: 135deg." },
+      { "name": "radial-gradient()", "desc": "Gradient tâm (tròn/ellipse)." },
+      { "name": "conic-gradient()", "desc": "Gradient dạng vòng cung." }
+    ],
+    "examples": [
+      { "title": "Gradient 3 màu", "language": "css", "code": ".bg {\n  background: linear-gradient(135deg, #e34f26, #f7df1e, #264de4);\n}" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["css-background-image", "css-background"],
+    "tags": ["background", "gradient", "image"],
+    "updatedAt": "2025-01-01"
+  }
+]

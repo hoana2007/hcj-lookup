@@ -1,0 +1,1309 @@
+[
+  {
+    "id": "js-array-map",
+    "slug": "array-map",
+    "category": "javascript",
+    "name": "Array.prototype.map()",
+    "title": "Array.prototype.map()",
+    "summary": "Tạo mảng mới bằng cách biến đổi từng phần tử.",
+    "syntax": "arr.map(callback(element, index, array), thisArg?)",
+    "description": "`map()` trả về một mảng mới gồm kết quả của việc gọi `callback` trên từng phần tử. Mảng gốc không bị thay đổi. Số lượng phần tử mới bằng mảng gốc.",
+    "values": [
+      { "name": "callback", "desc": "Hàm xử lý từng phần tử, nhận (element, index, array)." },
+      { "name": "thisArg", "desc": "(optional) Giá trị `this` trong callback." }
+    ],
+    "examples": [
+      { "title": "Nhân đôi mỗi phần tử", "language": "javascript", "code": "const nums = [1, 2, 3];\nconst doubled = nums.map(n => n * 2);\nconsole.log(doubled); // [2, 4, 6]" },
+      { "title": "Trích thuộc tính object", "language": "javascript", "code": "const users = [{ name: 'An' }, { name: 'Bình' }];\nconst names = users.map(u => u.name);\n// ['An', 'Bình']" }
+    ],
+    "browserSupport": "ES5 – tất cả trình duyệt hiện đại",
+    "related": ["js-array-filter", "js-array-reduce", "js-array-foreach"],
+    "tags": ["array", "iteration", "functional"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-filter",
+    "slug": "array-filter",
+    "category": "javascript",
+    "name": "Array.prototype.filter()",
+    "title": "Array.prototype.filter()",
+    "summary": "Tạo mảng mới chứa các phần tử thỏa điều kiện.",
+    "syntax": "arr.filter(callback(element, index, array), thisArg?)",
+    "description": "`filter()` trả về mảng mới gồm các phần tử mà `callback` trả về giá trị truthy. Mảng gốc không thay đổi.",
+    "values": [
+      { "name": "callback", "desc": "Hàm kiểm tra, trả về true để giữ lại phần tử." },
+      { "name": "thisArg", "desc": "(optional) Giá trị `this` trong callback." }
+    ],
+    "examples": [
+      { "title": "Lọc số chẵn", "language": "javascript", "code": "const nums = [1, 2, 3, 4, 5];\nconst evens = nums.filter(n => n % 2 === 0);\nconsole.log(evens); // [2, 4]" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-map", "js-array-find", "js-array-some"],
+    "tags": ["array", "iteration", "functional"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-reduce",
+    "slug": "array-reduce",
+    "category": "javascript",
+    "name": "Array.prototype.reduce()",
+    "title": "Array.prototype.reduce()",
+    "summary": "Gộp toàn bộ phần tử thành một giá trị duy nhất.",
+    "syntax": "arr.reduce(callback(accumulator, element, index, array), initialValue?)",
+    "description": "`reduce()` thực thi callback trên từng phần tử, tích lũy kết quả vào `accumulator`. Nếu không truyền `initialValue`, phần tử đầu tiên được dùng làm giá trị ban đầu.",
+    "values": [
+      { "name": "callback", "desc": "Hàm nhận (accumulator, currentValue, index, array)." },
+      { "name": "initialValue", "desc": "(optional) Giá trị khởi tạo cho accumulator." }
+    ],
+    "examples": [
+      { "title": "Tính tổng", "language": "javascript", "code": "const nums = [1, 2, 3, 4];\nconst sum = nums.reduce((acc, n) => acc + n, 0);\nconsole.log(sum); // 10" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-map", "js-array-filter"],
+    "tags": ["array", "iteration", "functional"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-foreach",
+    "slug": "array-foreach",
+    "category": "javascript",
+    "name": "Array.prototype.forEach()",
+    "title": "Array.prototype.forEach()",
+    "summary": "Thực thi một hàm cho mỗi phần tử của mảng.",
+    "syntax": "arr.forEach(callback(element, index, array), thisArg?)",
+    "description": "`forEach()` duyệt mảng và gọi callback cho từng phần tử. Luôn trả về `undefined`; không dùng khi cần tạo mảng mới (dùng `map`) hoặc lọc (`filter`).",
+    "values": [
+      { "name": "callback", "desc": "Hàm xử lý từng phần tử." }
+    ],
+    "examples": [
+      { "title": "In từng phần tử", "language": "javascript", "code": "['HTML', 'CSS', 'JS'].forEach((item, i) => {\n  console.log(i, item);\n});" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-map", "js-array-filter"],
+    "tags": ["array", "iteration"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-find",
+    "slug": "array-find",
+    "category": "javascript",
+    "name": "Array.prototype.find()",
+    "title": "Array.prototype.find()",
+    "summary": "Trả về phần tử đầu tiên thỏa điều kiện.",
+    "syntax": "arr.find(callback(element, index, array), thisArg?)",
+    "description": "`find()` trả về phần tử đầu tiên làm callback trả về truthy, ngược lại trả về `undefined`. Dùng `findIndex()` nếu cần vị trí.",
+    "values": [
+      { "name": "callback", "desc": "Hàm kiểm tra điều kiện." }
+    ],
+    "examples": [
+      { "title": "Tìm user theo id", "language": "javascript", "code": "const users = [{ id: 1, name: 'An' }, { id: 2, name: 'Bình' }];\nconst user = users.find(u => u.id === 2);\nconsole.log(user?.name); // 'Bình'" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-array-filter", "js-optional-chaining"],
+    "tags": ["array", "search"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-some",
+    "slug": "array-some",
+    "category": "javascript",
+    "name": "Array.prototype.some()",
+    "title": "Array.prototype.some()",
+    "summary": "Kiểm tra có ít nhất một phần tử thỏa điều kiện.",
+    "syntax": "arr.some(callback(element, index, array))",
+    "description": "`some()` trả về `true` nếu có ít nhất một phần tử thỏa mãn, ngược lại `false`. Dừng ngay khi tìm thấy kết quả.",
+    "values": [
+      { "name": "callback", "desc": "Hàm kiểm tra điều kiện." }
+    ],
+    "examples": [
+      { "title": "Kiểm tra quyền admin", "language": "javascript", "code": "const roles = ['user', 'editor', 'admin'];\nconst hasAdmin = roles.some(r => r === 'admin');\nconsole.log(hasAdmin); // true" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-every", "js-array-includes"],
+    "tags": ["array", "predicate"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-every",
+    "slug": "array-every",
+    "category": "javascript",
+    "name": "Array.prototype.every()",
+    "title": "Array.prototype.every()",
+    "summary": "Kiểm tra tất cả phần tử đều thỏa điều kiện.",
+    "syntax": "arr.every(callback(element, index, array))",
+    "description": "`every()` trả về `true` khi mọi phần tử đều thỏa mãn callback. Trả về `true` cho mảng rỗng (vacuous truth).",
+    "values": [
+      { "name": "callback", "desc": "Hàm kiểm tra điều kiện." }
+    ],
+    "examples": [
+      { "title": "Tất cả đều hợp lệ", "language": "javascript", "code": "const scores = [80, 90, 100];\nconst allPass = scores.every(s => s >= 50);\nconsole.log(allPass); // true" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-some"],
+    "tags": ["array", "predicate"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-includes",
+    "slug": "array-includes",
+    "category": "javascript",
+    "name": "Array.prototype.includes()",
+    "title": "Array.prototype.includes()",
+    "summary": "Kiểm tra mảng có chứa một giá trị hay không.",
+    "syntax": "arr.includes(valueToFind, fromIndex?)",
+    "description": "`includes()` trả về `true` nếu mảng chứa giá trị cần tìm (dùng so sánh SameValueZero, nên `NaN` cũng khớp). Có thể bắt đầu tìm từ `fromIndex`.",
+    "values": [
+      { "name": "valueToFind", "desc": "Giá trị cần tìm." },
+      { "name": "fromIndex", "desc": "(optional) Vị trí bắt đầu tìm." }
+    ],
+    "examples": [
+      { "title": "Kiểm tra tồn tại", "language": "javascript", "code": "const tags = ['html', 'css', 'js'];\nconsole.log(tags.includes('css')); // true\nconsole.log(tags.includes('react')); // false" }
+    ],
+    "browserSupport": "ES2016",
+    "related": ["js-string-includes", "js-array-indexof", "js-array-some"],
+    "tags": ["array", "search"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-indexof",
+    "slug": "array-indexof",
+    "category": "javascript",
+    "name": "Array.prototype.indexOf()",
+    "title": "Array.prototype.indexOf()",
+    "summary": "Trả về vị trí đầu tiên của một giá trị trong mảng.",
+    "syntax": "arr.indexOf(searchElement, fromIndex?)",
+    "description": "`indexOf()` trả về index đầu tiên của phần tử, hoặc `-1` nếu không tìm thấy. Dùng `includes()` nếu chỉ cần kiểm tra tồn tại (và để xử lý đúng `NaN`).",
+    "values": [
+      { "name": "searchElement", "desc": "Giá trị cần tìm." },
+      { "name": "fromIndex", "desc": "(optional) Vị trí bắt đầu tìm." }
+    ],
+    "examples": [
+      { "title": "Tìm vị trí", "language": "javascript", "code": "const fruits = ['apple', 'banana', 'apple'];\nconsole.log(fruits.indexOf('banana')); // 1\nconsole.log(fruits.indexOf('grape')); // -1" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-includes", "js-string-indexof"],
+    "tags": ["array", "search"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-slice",
+    "slug": "array-slice",
+    "category": "javascript",
+    "name": "Array.prototype.slice()",
+    "title": "Array.prototype.slice()",
+    "summary": "Trích xuất một phần mảng thành mảng mới.",
+    "syntax": "arr.slice(start?, end?)",
+    "description": "`slice()` trả về mảng mới chứa các phần tử từ `start` đến trước `end`. Không làm thay đổi mảng gốc. Index âm tính từ cuối mảng.",
+    "values": [
+      { "name": "start", "desc": "Vị trí bắt đầu (mặc định 0)." },
+      { "name": "end", "desc": "Vị trí kết thúc, không bao gồm (mặc định đến hết)." }
+    ],
+    "examples": [
+      { "title": "Lấy 3 phần tử đầu", "language": "javascript", "code": "const nums = [1, 2, 3, 4, 5];\nconsole.log(nums.slice(0, 3)); // [1, 2, 3]\nconsole.log(nums.slice(-2)); // [4, 5]" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-splice", "js-string-slice"],
+    "tags": ["array", "copy"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-splice",
+    "slug": "array-splice",
+    "category": "javascript",
+    "name": "Array.prototype.splice()",
+    "title": "Array.prototype.splice()",
+    "summary": "Thêm/xóa phần tử trực tiếp trong mảng.",
+    "syntax": "arr.splice(start, deleteCount?, item1?, item2?, ...)",
+    "description": "`splice()` thay đổi mảng gốc bằng cách xóa và/hoặc chèn phần tử. Trả về mảng gồm các phần tử đã xóa. Khác với `slice()` (trả về bản sao, không đổi gốc).",
+    "values": [
+      { "name": "start", "desc": "Vị trí bắt đầu thay đổi." },
+      { "name": "deleteCount", "desc": "Số phần tử cần xóa." },
+      { "name": "itemN", "desc": "Các phần tử cần chèn." }
+    ],
+    "examples": [
+      { "title": "Chèn phần tử", "language": "javascript", "code": "const nums = [1, 2, 4];\nnums.splice(2, 0, 3);\nconsole.log(nums); // [1, 2, 3, 4]" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-slice"],
+    "tags": ["array", "mutation"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-sort",
+    "slug": "array-sort",
+    "category": "javascript",
+    "name": "Array.prototype.sort()",
+    "title": "Array.prototype.sort()",
+    "summary": "Sắp xếp các phần tử của mảng tại chỗ.",
+    "syntax": "arr.sort(compareFn?)",
+    "description": "`sort()` sắp xếp mảng theo thứ tự tăng dần mặc định (chuyển sang chuỗi), nên cần truyền hàm so sánh cho số. Mảng gốc bị thay đổi.",
+    "values": [
+      { "name": "compareFn(a, b)", "desc": "Trả về <0 nếu a trước b, >0 nếu a sau b, 0 nếu bằng nhau." }
+    ],
+    "examples": [
+      { "title": "Sắp xếp số", "language": "javascript", "code": "const nums = [10, 2, 1];\nnums.sort((a, b) => a - b);\nconsole.log(nums); // [1, 2, 10]" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-reverse", "js-array-slice"],
+    "tags": ["array", "sorting"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-reverse",
+    "slug": "array-reverse",
+    "category": "javascript",
+    "name": "Array.prototype.reverse()",
+    "title": "Array.prototype.reverse()",
+    "summary": "Đảo ngược thứ tự các phần tử trong mảng.",
+    "syntax": "arr.reverse()",
+    "description": "`reverse()` đảo ngược mảng tại chỗ và trả về chính mảng đó. Làm thay đổi mảng gốc.",
+    "values": [],
+    "examples": [
+      { "title": "Đảo mảng", "language": "javascript", "code": "const letters = ['a', 'b', 'c'];\nconsole.log(letters.reverse()); // ['c', 'b', 'a']" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-sort"],
+    "tags": ["array", "mutation"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-flat",
+    "slug": "array-flat",
+    "category": "javascript",
+    "name": "Array.prototype.flat()",
+    "title": "Array.prototype.flat()",
+    "summary": "Làm phẳng mảng lồng nhau.",
+    "syntax": "arr.flat(depth?)",
+    "description": "`flat()` trả về mảng mới với các mảng con được nối vào. Tham số `depth` xác định số cấp làm phẳng (mặc định 1). Dùng `Infinity` để làm phẳng hoàn toàn.",
+    "values": [
+      { "name": "depth", "desc": "Số cấp làm phẳng, mặc định 1, có thể là Infinity." }
+    ],
+    "examples": [
+      { "title": "Làm phẳng 2 cấp", "language": "javascript", "code": "const nested = [1, [2, [3, 4]]];\nconsole.log(nested.flat(2)); // [1, 2, 3, 4]" }
+    ],
+    "browserSupport": "ES2019",
+    "related": ["js-array-map", "js-array-filter"],
+    "tags": ["array", "modern"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-indexof",
+    "slug": "string-indexof",
+    "category": "javascript",
+    "name": "String.prototype.indexOf()",
+    "title": "String.prototype.indexOf()",
+    "summary": "Trả về vị trí đầu tiên của chuỗi con trong chuỗi.",
+    "syntax": "str.indexOf(searchValue, fromIndex?)",
+    "description": "`indexOf()` trên chuỗi trả về index của lần xuất hiện đầu tiên, hoặc `-1` nếu không có. Phân biệt chữ hoa/thường.",
+    "values": [
+      { "name": "searchValue", "desc": "Chuỗi con cần tìm." },
+      { "name": "fromIndex", "desc": "(optional) Vị trí bắt đầu." }
+    ],
+    "examples": [
+      { "title": "Tìm chuỗi con", "language": "javascript", "code": "const s = 'Hello, JavaScript!';\nconsole.log(s.indexOf('Java')); // 7\nconsole.log(s.indexOf('Python')); // -1" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-string-includes", "js-array-indexof"],
+    "tags": ["string", "search"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-includes",
+    "slug": "string-includes",
+    "category": "javascript",
+    "name": "String.prototype.includes()",
+    "title": "String.prototype.includes()",
+    "summary": "Kiểm tra chuỗi có chứa chuỗi con hay không.",
+    "syntax": "str.includes(searchString, position?)",
+    "description": "`includes()` trả về boolean cho biết chuỗi có chứa chuỗi con hay không, bắt đầu từ `position` nếu được truyền.",
+    "values": [
+      { "name": "searchString", "desc": "Chuỗi con cần kiểm tra." },
+      { "name": "position", "desc": "(optional) Vị trí bắt đầu." }
+    ],
+    "examples": [
+      { "title": "Kiểm tra từ khóa", "language": "javascript", "code": "const title = 'Học JavaScript cơ bản';\nconsole.log(title.includes('JavaScript')); // true" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-string-indexof", "js-array-includes", "js-string-startswith"],
+    "tags": ["string", "search"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-startswith",
+    "slug": "string-startswith",
+    "category": "javascript",
+    "name": "String.prototype.startsWith()",
+    "title": "String.prototype.startsWith()",
+    "summary": "Kiểm tra chuỗi có bắt đầu bằng chuỗi con hay không.",
+    "syntax": "str.startsWith(searchString, position?)",
+    "description": "`startsWith()` trả về `true` nếu chuỗi bắt đầu bằng chuỗi con đã cho. Có thể truyền `position` để bắt đầu kiểm tra từ vị trí khác.",
+    "values": [
+      { "name": "searchString", "desc": "Chuỗi con cần kiểm tra." },
+      { "name": "position", "desc": "(optional) Vị trí bắt đầu kiểm tra." }
+    ],
+    "examples": [
+      { "title": "Kiểm tra tiền tố", "language": "javascript", "code": "console.log('https://example.com'.startsWith('https')); // true\nconsole.log('file.png'.startsWith('http')); // false" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-string-includes", "js-string-endswith"],
+    "tags": ["string", "search"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-endswith",
+    "slug": "string-endswith",
+    "category": "javascript",
+    "name": "String.prototype.endsWith()",
+    "title": "String.prototype.endsWith()",
+    "summary": "Kiểm tra chuỗi có kết thúc bằng chuỗi con hay không.",
+    "syntax": "str.endsWith(searchString, endPosition?)",
+    "description": "`endsWith()` trả về `true` nếu chuỗi kết thúc bằng chuỗi con đã cho. `endPosition` giới hạn độ dài chuỗi được xét.",
+    "values": [
+      { "name": "searchString", "desc": "Chuỗi con cần kiểm tra." },
+      { "name": "endPosition", "desc": "(optional) Vị trí kết thúc." }
+    ],
+    "examples": [
+      { "title": "Kiểm tra đuôi file", "language": "javascript", "code": "console.log('photo.jpg'.endsWith('.jpg')); // true" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-string-startswith", "js-string-includes"],
+    "tags": ["string", "search"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-replace",
+    "slug": "string-replace",
+    "category": "javascript",
+    "name": "String.prototype.replace()",
+    "title": "String.prototype.replace()",
+    "summary": "Thay thế chuỗi con bằng nội dung khác.",
+    "syntax": "str.replace(pattern, replacement)",
+    "description": "`replace()` trả về chuỗi mới với lần khớp đầu tiên (hoặc tất cả nếu dùng regex có flag `g`) được thay thế. `pattern` có thể là chuỗi hoặc RegExp.",
+    "values": [
+      { "name": "pattern", "desc": "Chuỗi hoặc RegExp cần khớp." },
+      { "name": "replacement", "desc": "Chuỗi thay thế, có thể dùng $1, $&..." }
+    ],
+    "examples": [
+      { "title": "Thay thế tất cả", "language": "javascript", "code": "const s = 'a-b-c';\nconsole.log(s.replace(/-/g, '+')); // 'a+b+c'" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-string-replaceall", "js-string-split"],
+    "tags": ["string", "replace"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-replaceall",
+    "slug": "string-replaceall",
+    "category": "javascript",
+    "name": "String.prototype.replaceAll()",
+    "title": "String.prototype.replaceAll()",
+    "summary": "Thay thế tất cả các lần xuất hiện của chuỗi con.",
+    "syntax": "str.replaceAll(search, replacement)",
+    "description": "`replaceAll()` thay thế mọi lần khớp. Khác với `replace()` (chỉ lần đầu khi search là chuỗi). Yêu cầu regex phải có flag `g`.",
+    "values": [
+      { "name": "search", "desc": "Chuỗi hoặc RegExp (bắt buộc có g)." },
+      { "name": "replacement", "desc": "Chuỗi thay thế." }
+    ],
+    "examples": [
+      { "title": "Thay thế mọi dấu cách", "language": "javascript", "code": "console.log('a b c'.replaceAll(' ', '-')); // 'a-b-c'" }
+    ],
+    "browserSupport": "ES2021",
+    "related": ["js-string-replace"],
+    "tags": ["string", "replace", "modern"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-split",
+    "slug": "string-split",
+    "category": "javascript",
+    "name": "String.prototype.split()",
+    "title": "String.prototype.split()",
+    "summary": "Chia chuỗi thành mảng các đoạn.",
+    "syntax": "str.split(separator, limit?)",
+    "description": "`split()` tách chuỗi tại mỗi lần xuất hiện của `separator` và trả về mảng. Dùng `''` để tách từng ký tự, hoặc regex cho mẫu phức tạp.",
+    "values": [
+      { "name": "separator", "desc": "Chuỗi/RegExp làm điểm tách." },
+      { "name": "limit", "desc": "(optional) Số phần tử tối đa." }
+    ],
+    "examples": [
+      { "title": "Tách câu", "language": "javascript", "code": "const tags = 'html,css,js'.split(',');\nconsole.log(tags); // ['html', 'css', 'js']" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-string-replace", "js-array-join"],
+    "tags": ["string", "split"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-array-join",
+    "slug": "array-join",
+    "category": "javascript",
+    "name": "Array.prototype.join()",
+    "title": "Array.prototype.join()",
+    "summary": "Nối các phần tử mảng thành một chuỗi.",
+    "syntax": "arr.join(separator?)",
+    "description": "`join()` trả về chuỗi được tạo bằng cách nối các phần tử, ngăn cách bằng `separator` (mặc định là dấu phẩy). Là phép đảo của `split()`.",
+    "values": [
+      { "name": "separator", "desc": "Chuỗi ngăn cách, mặc định ','." }
+    ],
+    "examples": [
+      { "title": "Tạo đường dẫn", "language": "javascript", "code": "const parts = ['users', '123', 'posts'];\nconsole.log(parts.join('/')); // 'users/123/posts'" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-string-split", "js-array-slice"],
+    "tags": ["array", "string"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-slice",
+    "slug": "string-slice",
+    "category": "javascript",
+    "name": "String.prototype.slice()",
+    "title": "String.prototype.slice()",
+    "summary": "Trích xuất một phần của chuỗi thành chuỗi mới.",
+    "syntax": "str.slice(start, end?)",
+    "description": "`slice()` trả về phần chuỗi từ `start` đến trước `end`. Index âm được tính từ cuối chuỗi. Khác với `substring()`, `slice()` xử lý index âm và không đảo đối số.",
+    "values": [
+      { "name": "start", "desc": "Vị trí bắt đầu." },
+      { "name": "end", "desc": "(optional) Vị trí kết thúc, không bao gồm." }
+    ],
+    "examples": [
+      { "title": "Cắt chuỗi", "language": "javascript", "code": "const s = 'JavaScript';\nconsole.log(s.slice(0, 4)); // 'Java'\nconsole.log(s.slice(-6)); // 'Script'" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-array-slice", "js-string-split"],
+    "tags": ["string", "slice"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-trim",
+    "slug": "string-trim",
+    "category": "javascript",
+    "name": "String.prototype.trim()",
+    "title": "String.prototype.trim()",
+    "summary": "Xóa khoảng trắng ở đầu và cuối chuỗi.",
+    "syntax": "str.trim()",
+    "description": "`trim()` trả về chuỗi mới đã loại bỏ khoảng trắng (space, tab, newline) ở hai đầu. Có thêm `trimStart()` và `trimEnd()` cho từng phía.",
+    "values": [],
+    "examples": [
+      { "title": "Dọn input", "language": "javascript", "code": "const input = '  hello  ';\nconsole.log(input.trim()); // 'hello'" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-string-padstart"],
+    "tags": ["string", "cleanup"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-padstart",
+    "slug": "string-padstart",
+    "category": "javascript",
+    "name": "String.prototype.padStart()",
+    "title": "String.prototype.padStart()",
+    "summary": "Thêm ký tự vào đầu chuỗi để đạt độ dài mong muốn.",
+    "syntax": "str.padStart(targetLength, padString?)",
+    "description": "`padStart()` thêm chuỗi đệm ở đầu cho đến khi đạt `targetLength`. `padString` mặc định là dấu cách. Có hàm tương ứng `padEnd()`.",
+    "values": [
+      { "name": "targetLength", "desc": "Độ dài kết quả mong muốn." },
+      { "name": "padString", "desc": "(optional) Chuỗi đệm, mặc định ' '." }
+    ],
+    "examples": [
+      { "title": "Format số", "language": "javascript", "code": "console.log('7'.padStart(3, '0')); // '007'" }
+    ],
+    "browserSupport": "ES2017",
+    "related": ["js-string-trim"],
+    "tags": ["string", "format"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-string-touppercase",
+    "slug": "string-touppercase",
+    "category": "javascript",
+    "name": "String.prototype.toUpperCase()",
+    "title": "String.prototype.toUpperCase()",
+    "summary": "Chuyển chuỗi sang chữ hoa.",
+    "syntax": "str.toUpperCase()",
+    "description": "`toUpperCase()` trả về chuỗi mới với tất cả chữ cái được chuyển sang hoa (theo Unicode). Hàm ngược lại là `toLowerCase()`.",
+    "values": [],
+    "examples": [
+      { "title": "Viết hoa", "language": "javascript", "code": "console.log('hello'.toUpperCase()); // 'HELLO'" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-string-trim"],
+    "tags": ["string", "case"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-object-keys",
+    "slug": "object-keys",
+    "category": "javascript",
+    "name": "Object.keys()",
+    "title": "Object.keys()",
+    "summary": "Trả về mảng các khóa của đối tượng.",
+    "syntax": "Object.keys(obj)",
+    "description": "`Object.keys()` trả về mảng các tên thuộc tính enumerable của đối tượng theo thứ tự insertion (với key chuỗi). Chỉ lấy thuộc tính tự có, không lấy từ prototype.",
+    "values": [
+      { "name": "obj", "desc": "Đối tượng cần lấy khóa." }
+    ],
+    "examples": [
+      { "title": "Lấy danh sách key", "language": "javascript", "code": "const user = { name: 'An', age: 20 };\nconsole.log(Object.keys(user)); // ['name', 'age']" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-object-values", "js-object-entries"],
+    "tags": ["object", "iteration"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-object-values",
+    "slug": "object-values",
+    "category": "javascript",
+    "name": "Object.values()",
+    "title": "Object.values()",
+    "summary": "Trả về mảng các giá trị của đối tượng.",
+    "syntax": "Object.values(obj)",
+    "description": "`Object.values()` trả về mảng các giá trị thuộc tính enumerable tự có của đối tượng.",
+    "values": [
+      { "name": "obj", "desc": "Đối tượng cần lấy giá trị." }
+    ],
+    "examples": [
+      { "title": "Lấy giá trị", "language": "javascript", "code": "const user = { name: 'An', age: 20 };\nconsole.log(Object.values(user)); // ['An', 20]" }
+    ],
+    "browserSupport": "ES2017",
+    "related": ["js-object-keys", "js-object-entries"],
+    "tags": ["object", "iteration"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-object-entries",
+    "slug": "object-entries",
+    "category": "javascript",
+    "name": "Object.entries()",
+    "title": "Object.entries()",
+    "summary": "Trả về mảng các cặp [key, value] của đối tượng.",
+    "syntax": "Object.entries(obj)",
+    "description": "`Object.entries()` trả về mảng các cặp `[key, value]`, hữu ích khi muốn duyệt object bằng `for...of` hoặc `map()`.",
+    "values": [
+      { "name": "obj", "desc": "Đối tượng cần chuyển đổi." }
+    ],
+    "examples": [
+      { "title": "Duyệt object", "language": "javascript", "code": "const user = { name: 'An', age: 20 };\nfor (const [key, value] of Object.entries(user)) {\n  console.log(key, value);\n}" }
+    ],
+    "browserSupport": "ES2017",
+    "related": ["js-object-keys", "js-object-values", "js-array-map"],
+    "tags": ["object", "iteration", "destructuring"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-object-assign",
+    "slug": "object-assign",
+    "category": "javascript",
+    "name": "Object.assign()",
+    "title": "Object.assign()",
+    "summary": "Sao chép thuộc tính từ object nguồn vào object đích.",
+    "syntax": "Object.assign(target, ...sources)",
+    "description": "`Object.assign()` sao chép các thuộc tính enumerable tự có từ các object nguồn vào object đích và trả về đích. Thường dùng để merge hoặc clone nông (shallow).",
+    "values": [
+      { "name": "target", "desc": "Object nhận thuộc tính." },
+      { "name": "sources", "desc": "Một hoặc nhiều object nguồn." }
+    ],
+    "examples": [
+      { "title": "Merge object", "language": "javascript", "code": "const base = { a: 1 };\nconst result = Object.assign({}, base, { b: 2 });\nconsole.log(result); // { a: 1, b: 2 }" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-object-freeze", "js-spread"],
+    "tags": ["object", "merge"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-object-freeze",
+    "slug": "object-freeze",
+    "category": "javascript",
+    "name": "Object.freeze()",
+    "title": "Object.freeze()",
+    "summary": "Ngăn không cho thêm/xóa/sửa thuộc tính của object.",
+    "syntax": "Object.freeze(obj)",
+    "description": "`Object.freeze()` làm object không thể thay đổi (shallow). Cố gắng sửa trong strict mode sẽ ném lỗi. Các object lồng nhau vẫn có thể thay đổi.",
+    "values": [
+      { "name": "obj", "desc": "Object cần khóa." }
+    ],
+    "examples": [
+      { "title": "Khóa object", "language": "javascript", "code": "const config = Object.freeze({ theme: 'dark' });\nconfig.theme = 'light'; // bỏ qua (lỗi trong strict mode)" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-object-assign"],
+    "tags": ["object", "immutability"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-parseint",
+    "slug": "parseint",
+    "category": "javascript",
+    "name": "parseInt()",
+    "title": "parseInt()",
+    "summary": "Chuyển chuỗi thành số nguyên.",
+    "syntax": "parseInt(string, radix?)",
+    "description": "`parseInt()` phân tích chuỗi và trả về số nguyên theo cơ số `radix` (nên luôn truyền 10). Trả về `NaN` nếu không bắt đầu bằng chữ số hợp lệ.",
+    "values": [
+      { "name": "string", "desc": "Chuỗi cần chuyển." },
+      { "name": "radix", "desc": "Cơ số, thường là 10." }
+    ],
+    "examples": [
+      { "title": "Chuyển chuỗi", "language": "javascript", "code": "console.log(parseInt('42px', 10)); // 42\nconsole.log(parseInt('abc', 10)); // NaN" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-parsefloat", "js-json-parse"],
+    "tags": ["number", "conversion"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-parsefloat",
+    "slug": "parsefloat",
+    "category": "javascript",
+    "name": "parseFloat()",
+    "title": "parseFloat()",
+    "summary": "Chuyển chuỗi thành số thực.",
+    "syntax": "parseFloat(string)",
+    "description": "`parseFloat()` phân tích chuỗi và trả về số dấu chấm động. Dừng khi gặp ký tự không phải số (ngoài dấu chấm và ký hiệu khoa học).",
+    "values": [
+      { "name": "string", "desc": "Chuỗi cần chuyển." }
+    ],
+    "examples": [
+      { "title": "Chuyển số thập phân", "language": "javascript", "code": "console.log(parseFloat('3.14px')); // 3.14" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-parseint"],
+    "tags": ["number", "conversion"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-math-round",
+    "slug": "math-round",
+    "category": "javascript",
+    "name": "Math.round()",
+    "title": "Math.round()",
+    "summary": "Làm tròn số đến số nguyên gần nhất.",
+    "syntax": "Math.round(x)",
+    "description": "`Math.round()` trả về số nguyên gần nhất. Giá trị .5 được làm tròn lên (với số dương).",
+    "values": [
+      { "name": "x", "desc": "Số cần làm tròn." }
+    ],
+    "examples": [
+      { "title": "Làm tròn", "language": "javascript", "code": "console.log(Math.round(4.7)); // 5\nconsole.log(Math.round(4.2)); // 4" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-math-floor", "js-math-max"],
+    "tags": ["math", "number"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-math-floor",
+    "slug": "math-floor",
+    "category": "javascript",
+    "name": "Math.floor()",
+    "title": "Math.floor()",
+    "summary": "Làm tròn xuống số nguyên gần nhất.",
+    "syntax": "Math.floor(x)",
+    "description": "`Math.floor()` trả về số nguyên lớn nhất nhỏ hơn hoặc bằng `x`. Thường dùng với `Math.random()` để tạo số nguyên ngẫu nhiên.",
+    "values": [
+      { "name": "x", "desc": "Số cần làm tròn xuống." }
+    ],
+    "examples": [
+      { "title": "Số ngẫu nhiên 1–10", "language": "javascript", "code": "const n = Math.floor(Math.random() * 10) + 1;\nconsole.log(n);" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-math-round", "js-math-random"],
+    "tags": ["math", "number"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-math-random",
+    "slug": "math-random",
+    "category": "javascript",
+    "name": "Math.random()",
+    "title": "Math.random()",
+    "summary": "Tạo số ngẫu nhiên từ 0 (bao gồm) đến 1 (không bao gồm).",
+    "syntax": "Math.random()",
+    "description": "`Math.random()` trả về số giả ngẫu nhiên trong đoạn [0, 1). Không phù hợp cho mục đích bảo mật — hãy dùng `crypto.getRandomValues()`.",
+    "values": [],
+    "examples": [
+      { "title": "Random integer", "language": "javascript", "code": "const roll = Math.floor(Math.random() * 6) + 1;\nconsole.log(roll); // 1-6" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-math-floor"],
+    "tags": ["math", "random"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-math-max",
+    "slug": "math-max",
+    "category": "javascript",
+    "name": "Math.max()",
+    "title": "Math.max()",
+    "summary": "Trả về giá trị lớn nhất trong các đối số.",
+    "syntax": "Math.max(value1, value2, ...)",
+    "description": "`Math.max()` trả về số lớn nhất trong các đối số. Dùng `Math.max(...arr)` để tìm max của mảng. Hàm tương ứng là `Math.min()`.",
+    "values": [
+      { "name": "values", "desc": "Các số cần so sánh." }
+    ],
+    "examples": [
+      { "title": "Max của mảng", "language": "javascript", "code": "const nums = [3, 9, 2];\nconsole.log(Math.max(...nums)); // 9" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-spread", "js-math-round"],
+    "tags": ["math", "number"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-promise",
+    "slug": "promise",
+    "category": "javascript",
+    "name": "Promise",
+    "title": "Promise",
+    "summary": "Đại diện cho kết quả của một tác vụ bất đồng bộ.",
+    "syntax": "new Promise((resolve, reject) => { ... })",
+    "description": "Promise có 3 trạng thái: pending, fulfilled, rejected. Dùng `.then()` để xử lý thành công, `.catch()` cho lỗi và `.finally()` cho cả hai.",
+    "values": [
+      { "name": "resolve", "desc": "Hàm gọi khi tác vụ thành công." },
+      { "name": "reject", "desc": "Hàm gọi khi tác vụ thất bại." }
+    ],
+    "examples": [
+      { "title": "Promise đơn giản", "language": "javascript", "code": "const p = new Promise((resolve, reject) => {\n  setTimeout(() => resolve('xong'), 1000);\n});\np.then(v => console.log(v)).catch(e => console.error(e));" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-async-await", "js-promise-all", "js-fetch"],
+    "tags": ["async", "promise"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-promise-all",
+    "slug": "promise-all",
+    "category": "javascript",
+    "name": "Promise.all()",
+    "title": "Promise.all()",
+    "summary": "Chờ tất cả promise hoàn thành hoặc một promise bị từ chối.",
+    "syntax": "Promise.all([p1, p2, ...])",
+    "description": "`Promise.all()` nhận một iterable gồm các promise và trả về promise mới resolve với mảng kết quả theo đúng thứ tự. Reject ngay khi có một promise reject.",
+    "values": [
+      { "name": "iterable", "desc": "Mảng/collection các promise." }
+    ],
+    "examples": [
+      { "title": "Chạy song song", "language": "javascript", "code": "const [users, posts] = await Promise.all([\n  fetch('/api/users').then(r => r.json()),\n  fetch('/api/posts').then(r => r.json()),\n]);" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-promise", "js-async-await", "js-fetch"],
+    "tags": ["async", "promise"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-async-await",
+    "slug": "async-await",
+    "category": "javascript",
+    "name": "async / await",
+    "title": "async / await",
+    "summary": "Cú pháp viết code bất đồng bộ dễ đọc hơn.",
+    "syntax": "async function foo() { const x = await promise; }",
+    "description": "Từ khóa `async` biến hàm thành trả về Promise. `await` tạm dừng thực thi cho đến khi Promise resolve. Dùng `try/catch` để bắt lỗi thay vì `.catch()`.",
+    "values": [
+      { "name": "async", "desc": "Khai báo hàm trả về Promise." },
+      { "name": "await", "desc": "Chờ Promise resolve (chỉ dùng trong hàm async)." }
+    ],
+    "examples": [
+      { "title": "Fetch với async/await", "language": "javascript", "code": "async function loadData() {\n  try {\n    const res = await fetch('/api/data');\n    return await res.json();\n  } catch (error) {\n    console.error('Lỗi:', error);\n  }\n}" }
+    ],
+    "browserSupport": "ES2017",
+    "related": ["js-promise", "js-fetch", "js-promise-all"],
+    "tags": ["async", "syntax", "modern"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-fetch",
+    "slug": "fetch",
+    "category": "javascript",
+    "name": "fetch()",
+    "title": "fetch() API",
+    "summary": "Gửi request mạng và nhận Response dưới dạng Promise.",
+    "syntax": "fetch(url, options?)",
+    "description": "`fetch()` là API hiện đại để thực hiện request HTTP. Mặc định trả về Promise<Response>. Cần kiểm tra `response.ok` vì fetch không reject với HTTP 4xx/5xx.",
+    "values": [
+      { "name": "url", "desc": "Đường dẫn tài nguyên." },
+      { "name": "method", "desc": "GET (mặc định), POST, PUT, DELETE..." },
+      { "name": "headers", "desc": "Object hoặc Headers chứa header." },
+      { "name": "body", "desc": "Dữ liệu gửi đi (JSON.stringify...)." }
+    ],
+    "examples": [
+      { "title": "GET JSON", "language": "javascript", "code": "const res = await fetch('https://api.example.com/users');\nif (!res.ok) throw new Error('Lỗi mạng');\nconst data = await res.json();" },
+      { "title": "POST JSON", "language": "javascript", "code": "await fetch('/api/users', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'An' }),\n});" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["js-async-await", "js-json-stringify", "js-promise"],
+    "tags": ["network", "api", "async"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-json-stringify",
+    "slug": "json-stringify",
+    "category": "javascript",
+    "name": "JSON.stringify()",
+    "title": "JSON.stringify()",
+    "summary": "Chuyển đối tượng JavaScript thành chuỗi JSON.",
+    "syntax": "JSON.stringify(value, replacer?, space?)",
+    "description": "`JSON.stringify()` chuyển giá trị JS sang chuỗi JSON. Tham số `space` dùng để định dạng đẹp (indent). Function, undefined và Symbol bị bỏ qua.",
+    "values": [
+      { "name": "value", "desc": "Giá trị cần chuyển." },
+      { "name": "replacer", "desc": "(optional) Hàm/mảng lọc thuộc tính." },
+      { "name": "space", "desc": "(optional) Số space hoặc chuỗi indent." }
+    ],
+    "examples": [
+      { "title": "Format JSON", "language": "javascript", "code": "const user = { name: 'An', age: 20 };\nconsole.log(JSON.stringify(user, null, 2));" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-json-parse", "js-fetch"],
+    "tags": ["json", "serialization"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-json-parse",
+    "slug": "json-parse",
+    "category": "javascript",
+    "name": "JSON.parse()",
+    "title": "JSON.parse()",
+    "summary": "Chuyển chuỗi JSON thành đối tượng JavaScript.",
+    "syntax": "JSON.parse(text, reviver?)",
+    "description": "`JSON.parse()` phân tích chuỗi JSON và trả về giá trị JS tương ứng. Ném `SyntaxError` nếu chuỗi không hợp lệ, nên bọc trong try/catch.",
+    "values": [
+      { "name": "text", "desc": "Chuỗi JSON cần phân tích." },
+      { "name": "reviver", "desc": "(optional) Hàm biến đổi từng giá trị." }
+    ],
+    "examples": [
+      { "title": "Parse an toàn", "language": "javascript", "code": "try {\n  const data = JSON.parse('{\"name\":\"An\"}');\n  console.log(data.name);\n} catch (e) {\n  console.error('JSON không hợp lệ', e);\n}" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-json-stringify", "js-fetch"],
+    "tags": ["json", "parsing"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-queryselector",
+    "slug": "queryselector",
+    "category": "javascript",
+    "name": "document.querySelector()",
+    "title": "document.querySelector()",
+    "summary": "Tìm phần tử DOM đầu tiên khớp với selector CSS.",
+    "syntax": "document.querySelector(selector)",
+    "description": "`querySelector()` trả về phần tử đầu tiên khớp với selector CSS, hoặc `null` nếu không có. Dùng `querySelectorAll()` để lấy tất cả.",
+    "values": [
+      { "name": "selector", "desc": "Selector CSS hợp lệ, ví dụ '.card', '#app'." }
+    ],
+    "examples": [
+      { "title": "Chọn phần tử", "language": "javascript", "code": "const button = document.querySelector('.btn');\nbutton?.addEventListener('click', () => console.log('clicked'));" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["js-getelementbyid", "js-addeventlistener", "js-optional-chaining"],
+    "tags": ["dom", "selector"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-getelementbyid",
+    "slug": "getelementbyid",
+    "category": "javascript",
+    "name": "document.getElementById()",
+    "title": "document.getElementById()",
+    "summary": "Tìm phần tử DOM theo thuộc tính id.",
+    "syntax": "document.getElementById(id)",
+    "description": "`getElementById()` trả về phần tử có `id` cho trước hoặc `null`. Nhanh hơn `querySelector('#id')` vì truy xuất trực tiếp theo id.",
+    "values": [
+      { "name": "id", "desc": "Giá trị thuộc tính id (không có dấu #)." }
+    ],
+    "examples": [
+      { "title": "Lấy element", "language": "javascript", "code": "const app = document.getElementById('app');\napp.textContent = 'Xin chào!';" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["js-queryselector", "js-textcontent"],
+    "tags": ["dom", "selector"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-addeventlistener",
+    "slug": "addeventlistener",
+    "category": "javascript",
+    "name": "EventTarget.addEventListener()",
+    "title": "addEventListener()",
+    "summary": "Gắn hàm xử lý cho một sự kiện trên phần tử.",
+    "syntax": "element.addEventListener(type, listener, options?)",
+    "description": "`addEventListener()` đăng ký listener cho sự kiện (click, input, submit...). Có thể gắn nhiều listener cho cùng một sự kiện. Dùng `removeEventListener()` để gỡ.",
+    "values": [
+      { "name": "type", "desc": "Tên sự kiện: 'click', 'keydown'..." },
+      { "name": "listener", "desc": "Hàm hoặc object xử lý sự kiện." },
+      { "name": "options", "desc": "capture, once, passive, signal." }
+    ],
+    "examples": [
+      { "title": "Xử lý click", "language": "javascript", "code": "const btn = document.querySelector('button');\nbtn.addEventListener('click', (event) => {\n  console.log('Clicked!', event.target);\n});" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["js-queryselector", "js-event-target", "html-event-onclick"],
+    "tags": ["dom", "event"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-event-target",
+    "slug": "event-target",
+    "category": "javascript",
+    "name": "Event.target",
+    "title": "Event.target",
+    "summary": "Tham chiếu tới phần tử đã kích hoạt sự kiện.",
+    "syntax": "event.target",
+    "description": "`event.target` là phần tử nguồn phát ra sự kiện. `event.currentTarget` là phần tử mà listener đang được gắn (có thể khác khi xảy ra bubbling).",
+    "values": [
+      { "name": "target", "desc": "Phần tử ban đầu kích hoạt sự kiện." },
+      { "name": "currentTarget", "desc": "Phần tử đang xử lý sự kiện." }
+    ],
+    "examples": [
+      { "title": "Event delegation", "language": "javascript", "code": "document.querySelector('ul').addEventListener('click', (e) => {\n  if (e.target.matches('li')) {\n    console.log('Item:', e.target.textContent);\n  }\n});" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["js-addeventlistener"],
+    "tags": ["dom", "event"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-createelement",
+    "slug": "createelement",
+    "category": "javascript",
+    "name": "document.createElement()",
+    "title": "document.createElement()",
+    "summary": "Tạo một phần tử DOM mới.",
+    "syntax": "document.createElement(tagName)",
+    "description": "`createElement()` tạo phần tử mới nhưng chưa được thêm vào trang. Dùng `appendChild()` hoặc `append()` để chèn vào DOM.",
+    "values": [
+      { "name": "tagName", "desc": "Tên thẻ, ví dụ 'div', 'p'." }
+    ],
+    "examples": [
+      { "title": "Thêm phần tử", "language": "javascript", "code": "const li = document.createElement('li');\nli.textContent = 'Mục mới';\ndocument.querySelector('ul').append(li);" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["js-queryselector", "js-textcontent", "js-classlist"],
+    "tags": ["dom", "creation"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-classlist",
+    "slug": "classlist",
+    "category": "javascript",
+    "name": "Element.classList",
+    "title": "Element.classList",
+    "summary": "Thêm, xóa, kiểm tra các class CSS của phần tử.",
+    "syntax": "element.classList.add('active')",
+    "description": "`classList` là collection các class với các phương thức `add`, `remove`, `toggle`, `contains`, `replace`. Tiện lợi hơn nhiều so với thao tác trực tiếp với `className`.",
+    "values": [
+      { "name": "add()", "desc": "Thêm một hoặc nhiều class." },
+      { "name": "remove()", "desc": "Xóa class." },
+      { "name": "toggle()", "desc": "Thêm nếu chưa có, xóa nếu có." },
+      { "name": "contains()", "desc": "Kiểm tra có class hay không." }
+    ],
+    "examples": [
+      { "title": "Toggle class", "language": "javascript", "code": "const el = document.querySelector('.box');\nel.classList.toggle('active');\nconsole.log(el.classList.contains('active'));" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["js-queryselector", "js-createelement"],
+    "tags": ["dom", "css", "class"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-dataset",
+    "slug": "dataset",
+    "category": "javascript",
+    "name": "Element.dataset",
+    "title": "Element.dataset",
+    "summary": "Đọc/ghi các thuộc tính data-* trên phần tử.",
+    "syntax": "element.dataset.userId",
+    "description": "`dataset` cho phép truy cập thuộc tính `data-*` dưới dạng camelCase. Ví dụ `data-user-id` → `dataset.userId`.",
+    "values": [
+      { "name": "data-*", "desc": "Thuộc tính tùy chỉnh trên HTML." },
+      { "name": "camelCase", "desc": "Tên JS tương ứng với data-kebab-case." }
+    ],
+    "examples": [
+      { "title": "Đọc data attribute", "language": "javascript", "code": "// <button data-user-id=\"42\">Xem</button>\nconst btn = document.querySelector('button');\nconsole.log(btn.dataset.userId); // '42'" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["js-queryselector", "js-addeventlistener"],
+    "tags": ["dom", "data-attribute"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-textcontent",
+    "slug": "textcontent",
+    "category": "javascript",
+    "name": "Node.textContent",
+    "title": "Node.textContent",
+    "summary": "Đọc hoặc thay đổi nội dung văn bản của phần tử.",
+    "syntax": "element.textContent = 'Chuỗi mới'",
+    "description": "`textContent` trả về nội dung văn bản của phần tử và tất cả con. Gán giá trị sẽ thay toàn bộ nội dung, tự động escape HTML (an toàn hơn `innerHTML`).",
+    "values": [],
+    "examples": [
+      { "title": "Cập nhật văn bản", "language": "javascript", "code": "const title = document.querySelector('h1');\ntitle.textContent = 'Tiêu đề mới';" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["js-innerhtml", "js-createelement"],
+    "tags": ["dom", "content", "security"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-innerhtml",
+    "slug": "innerhtml",
+    "category": "javascript",
+    "name": "Element.innerHTML",
+    "title": "Element.innerHTML",
+    "summary": "Đọc/ghi nội dung HTML của phần tử.",
+    "syntax": "element.innerHTML = '<p>Nội dung</p>'",
+    "description": "`innerHTML` lấy hoặc thay thế HTML bên trong phần tử. CẨN THẬN: không gán dữ liệu người dùng chưa được làm sạch vì có nguy cơ XSS. Ưu tiên `textContent` cho văn bản thuần.",
+    "values": [],
+    "examples": [
+      { "title": "Chèn HTML", "language": "javascript", "code": "const list = document.querySelector('ul');\nlist.innerHTML = '<li>Mục 1</li><li>Mục 2</li>';" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["js-textcontent", "js-createelement"],
+    "tags": ["dom", "content", "security"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-localstorage",
+    "slug": "localstorage",
+    "category": "javascript",
+    "name": "localStorage",
+    "title": "localStorage API",
+    "summary": "Lưu dữ liệu vào trình duyệt, không hết hạn.",
+    "syntax": "localStorage.setItem(key, value)",
+    "description": "`localStorage` lưu dữ liệu dưới dạng cặp key/value (chuỗi) và tồn tại ngay cả khi đóng trình duyệt. Dùng `JSON.stringify` / `JSON.parse` cho object. Dung lượng thường ~5MB.",
+    "values": [
+      { "name": "setItem()", "desc": "Lưu giá trị." },
+      { "name": "getItem()", "desc": "Đọc giá trị (trả về null nếu không có)." },
+      { "name": "removeItem()", "desc": "Xóa một key." },
+      { "name": "clear()", "desc": "Xóa toàn bộ." }
+    ],
+    "examples": [
+      { "title": "Lưu theme", "language": "javascript", "code": "localStorage.setItem('theme', 'dark');\nconst theme = localStorage.getItem('theme') || 'light';" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["js-json-stringify", "js-json-parse"],
+    "tags": ["storage", "browser-api"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-settimeout",
+    "slug": "settimeout",
+    "category": "javascript",
+    "name": "setTimeout()",
+    "title": "setTimeout()",
+    "summary": "Thực thi một hàm sau một khoảng thời gian.",
+    "syntax": "setTimeout(callback, delay, ...args)",
+    "description": "`setTimeout()` lên lịch chạy callback sau `delay` mili-giây. Trả về timer id để có thể hủy bằng `clearTimeout()`.",
+    "values": [
+      { "name": "callback", "desc": "Hàm cần thực thi." },
+      { "name": "delay", "desc": "Thời gian chờ (ms), 0 nghĩa là sớm nhất có thể." }
+    ],
+    "examples": [
+      { "title": "Debounce đơn giản", "language": "javascript", "code": "let timer;\ninput.addEventListener('input', () => {\n  clearTimeout(timer);\n  timer = setTimeout(() => search(input.value), 150);\n});" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["js-setinterval", "js-promise"],
+    "tags": ["timer", "async", "browser-api"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-setinterval",
+    "slug": "setinterval",
+    "category": "javascript",
+    "name": "setInterval()",
+    "title": "setInterval()",
+    "summary": "Thực thi một hàm lặp lại theo chu kỳ.",
+    "syntax": "setInterval(callback, interval)",
+    "description": "`setInterval()` gọi callback liên tục sau mỗi `interval` ms. Hủy bằng `clearInterval(id)`. Cân nhắc dùng `setTimeout` đệ quy để tránh chồng chéo.",
+    "values": [
+      { "name": "callback", "desc": "Hàm thực thi mỗi chu kỳ." },
+      { "name": "interval", "desc": "Chu kỳ lặp (ms)." }
+    ],
+    "examples": [
+      { "title": "Đồng hồ", "language": "javascript", "code": "const id = setInterval(() => {\n  console.log(new Date().toLocaleTimeString());\n}, 1000);\n// clearInterval(id) để dừng" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["js-settimeout"],
+    "tags": ["timer", "browser-api"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-arrow-function",
+    "slug": "arrow-function",
+    "category": "javascript",
+    "name": "Arrow function",
+    "title": "Arrow function (=>)",
+    "summary": "Cú pháp ngắn gọn để định nghĩa hàm.",
+    "syntax": "const fn = (a, b) => a + b;",
+    "description": "Arrow function có cú pháp ngắn và không có `this`, `arguments`, `super`, `new.target` riêng — nó kế thừa `this` từ scope bao quanh. Không dùng làm constructor.",
+    "values": [
+      { "name": "() => expr", "desc": "Trả về ngầm định expr." },
+      { "name": "() => { ... }", "desc": "Cần return tường minh." },
+      { "name": "x => ...", "desc": "Bỏ được ngoặc khi chỉ có 1 đối số." }
+    ],
+    "examples": [
+      { "title": "Arrow function", "language": "javascript", "code": "const add = (a, b) => a + b;\nconst square = n => n * n;\nconst greet = name => { return `Hi ${name}`; };" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-destructuring", "js-array-map"],
+    "tags": ["syntax", "function", "modern"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-destructuring",
+    "slug": "destructuring",
+    "category": "javascript",
+    "name": "Destructuring",
+    "title": "Destructuring assignment",
+    "summary": "Giải nén giá trị từ mảng hoặc object vào biến.",
+    "syntax": "const { name, age } = user;\nconst [a, b] = arr;",
+    "description": "Destructuring cung cấp cách ngắn gọn để trích xuất dữ liệu từ array/object. Hỗ trợ giá trị mặc định, đổi tên biến và rest pattern.",
+    "values": [
+      { "name": "array pattern", "desc": "[a, b] = [1, 2]." },
+      { "name": "object pattern", "desc": "{ name } = user." },
+      { "name": "rest", "desc": "const { a, ...rest } = obj." }
+    ],
+    "examples": [
+      { "title": "Destructure object", "language": "javascript", "code": "const user = { name: 'An', age: 20 };\nconst { name, age } = user;\nconsole.log(name, age); // 'An' 20" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-spread", "js-object-entries", "js-arrow-function"],
+    "tags": ["syntax", "modern"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-spread",
+    "slug": "spread",
+    "category": "javascript",
+    "name": "Spread operator (...)",
+    "title": "Spread operator (...)",
+    "summary": "Mở rộng iterable thành các phần tử riêng lẻ.",
+    "syntax": "const copy = [...arr];\nconst merged = { ...a, ...b };",
+    "description": "Toán tử `...` sao chép array/object hoặc truyền các phần tử làm đối số. Thường dùng để clone nông, merge object, hoặc `Math.max(...arr)`.",
+    "values": [
+      { "name": "[...arr]", "desc": "Sao chép mảng." },
+      { "name": "{...obj}", "desc": "Sao chép/merge object." },
+      { "name": "fn(...args)", "desc": "Truyền mảng thành đối số." }
+    ],
+    "examples": [
+      { "title": "Merge object", "language": "javascript", "code": "const defaults = { theme: 'light', lang: 'vi' };\nconst config = { ...defaults, theme: 'dark' };\n// { theme: 'dark', lang: 'vi' }" }
+    ],
+    "browserSupport": "ES6 (object spread từ ES2018)",
+    "related": ["js-destructuring", "js-object-assign", "js-math-max"],
+    "tags": ["syntax", "modern"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-optional-chaining",
+    "slug": "optional-chaining",
+    "category": "javascript",
+    "name": "Optional chaining (?.)",
+    "title": "Optional chaining (?.)",
+    "summary": "Truy cập thuộc tính an toàn khi giá trị có thể là null/undefined.",
+    "syntax": "obj?.prop\nobj?.[key]\nfn?.()",
+    "description": "`?.` dừng chuỗi truy cập và trả về `undefined` thay vì ném lỗi nếu giá trị ở giữa là `null` hoặc `undefined`. Rất hữu ích với dữ liệu API.",
+    "values": [
+      { "name": "obj?.prop", "desc": "Thuộc tính." },
+      { "name": "obj?.[key]", "desc": "Truy cập động." },
+      { "name": "fn?.()", "desc": "Gọi hàm nếu tồn tại." }
+    ],
+    "examples": [
+      { "title": "Truy cập an toàn", "language": "javascript", "code": "const user = null;\nconsole.log(user?.profile?.name); // undefined (không lỗi)\nconsole.log(user?.getName?.()); // undefined" }
+    ],
+    "browserSupport": "ES2020",
+    "related": ["js-nullish-coalescing", "js-array-find"],
+    "tags": ["syntax", "modern", "safety"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-nullish-coalescing",
+    "slug": "nullish-coalescing",
+    "category": "javascript",
+    "name": "Nullish coalescing (??)",
+    "title": "Nullish coalescing operator (??)",
+    "summary": "Dùng giá trị dự phòng chỉ khi bên trái là null hoặc undefined.",
+    "syntax": "const value = input ?? defaultValue;",
+    "description": "`??` khác với `||` ở chỗ nó chỉ fallback cho `null`/`undefined`, không phải mọi giá trị falsy như `0`, `''`, `false`.",
+    "values": [
+      { "name": "a ?? b", "desc": "Trả về b nếu a là null/undefined." }
+    ],
+    "examples": [
+      { "title": "Giữ giá trị 0", "language": "javascript", "code": "const count = 0;\nconsole.log(count || 10); // 10 (sai ý đồ)\nconsole.log(count ?? 10); // 0 (đúng)" }
+    ],
+    "browserSupport": "ES2020",
+    "related": ["js-optional-chaining"],
+    "tags": ["syntax", "modern"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-map",
+    "slug": "map",
+    "category": "javascript",
+    "name": "Map",
+    "title": "Map object",
+    "summary": "Collection key–value với key có thể là bất kỳ kiểu nào.",
+    "syntax": "const map = new Map();\nmap.set(key, value);",
+    "description": "`Map` lưu các cặp key/value và nhớ thứ tự insertion. Khác với object, key có thể là function, object hay bất kỳ giá trị nào. Có các phương thức `get`, `set`, `has`, `delete`, `size`.",
+    "values": [
+      { "name": "set()", "desc": "Thêm/cập nhật cặp key–value." },
+      { "name": "get()", "desc": "Lấy giá trị theo key." },
+      { "name": "has()", "desc": "Kiểm tra key tồn tại." },
+      { "name": "size", "desc": "Số cặp trong Map." }
+    ],
+    "examples": [
+      { "title": "Map cơ bản", "language": "javascript", "code": "const map = new Map();\nmap.set('name', 'An');\nmap.set(1, 'một');\nconsole.log(map.get('name')); // 'An'\nconsole.log(map.size); // 2" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-set", "js-object-entries"],
+    "tags": ["collection", "data-structure"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-set",
+    "slug": "set",
+    "category": "javascript",
+    "name": "Set",
+    "title": "Set object",
+    "summary": "Collection các giá trị duy nhất.",
+    "syntax": "const set = new Set([1, 2, 2]);",
+    "description": "`Set` lưu các giá trị duy nhất, không cho phép trùng lặp. Hữu ích để loại bỏ phần tử trùng trong mảng: `[...new Set(arr)]`.",
+    "values": [
+      { "name": "add()", "desc": "Thêm giá trị." },
+      { "name": "has()", "desc": "Kiểm tra giá trị tồn tại." },
+      { "name": "delete()", "desc": "Xóa giá trị." },
+      { "name": "size", "desc": "Số lượng giá trị." }
+    ],
+    "examples": [
+      { "title": "Loại bỏ trùng", "language": "javascript", "code": "const nums = [1, 2, 2, 3];\nconst unique = [...new Set(nums)];\nconsole.log(unique); // [1, 2, 3]" }
+    ],
+    "browserSupport": "ES6",
+    "related": ["js-map", "js-spread"],
+    "tags": ["collection", "data-structure"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "js-date",
+    "slug": "date",
+    "category": "javascript",
+    "name": "Date",
+    "title": "Date object",
+    "summary": "Làm việc với ngày và giờ.",
+    "syntax": "const now = new Date();",
+    "description": "`Date` đại diện cho một thời điểm. Có thể tạo từ thời gian hiện tại, timestamp, hoặc chuỗi ngày. Các phương thức phổ biến: `getFullYear`, `getMonth` (0–11), `getDate`, `toISOString`.",
+    "values": [
+      { "name": "new Date()", "desc": "Thời điểm hiện tại." },
+      { "name": "getFullYear()", "desc": "Năm." },
+      { "name": "getMonth()", "desc": "Tháng (0–11)." },
+      { "name": "toISOString()", "desc": "Chuỗi ISO 8601." },
+      { "name": "Date.now()", "desc": "Timestamp mili-giây hiện tại." }
+    ],
+    "examples": [
+      { "title": "Định dạng ngày", "language": "javascript", "code": "const d = new Date();\nconsole.log(d.getFullYear(), d.getMonth() + 1, d.getDate());\nconsole.log(d.toLocaleDateString('vi-VN'));" }
+    ],
+    "browserSupport": "ES5",
+    "related": ["js-parseint", "js-json-stringify"],
+    "tags": ["date", "built-in"],
+    "updatedAt": "2025-01-01"
+  }
+]

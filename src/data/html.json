@@ -1,0 +1,1463 @@
+[
+  {
+    "id": "html-a",
+    "slug": "a",
+    "category": "html",
+    "name": "<a>",
+    "title": "Thẻ <a> – Anchor",
+    "summary": "Tạo siêu liên kết tới trang khác hoặc vị trí trong cùng trang.",
+    "syntax": "<a href=\"url\">nội dung</a>",
+    "description": "Thẻ `<a>` (anchor) tạo liên kết. Thuộc tính quan trọng nhất là `href`. Dùng `target=\"_blank\"` để mở tab mới và luôn kèm `rel=\"noopener\"` để tránh lỗ hổng bảo mật.",
+    "values": [
+      { "name": "href", "desc": "URL đích của liên kết." },
+      { "name": "target", "desc": "_self (mặc định), _blank, _parent, _top." },
+      { "name": "rel", "desc": "Quan hệ với trang đích: noopener, noreferrer, external..." },
+      { "name": "download", "desc": "Tải file thay vì điều hướng." }
+    ],
+    "examples": [
+      { "title": "Mở tab mới an toàn", "language": "html", "code": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Example</a>" },
+      { "title": "Liên kết đến mục trong trang", "language": "html", "code": "<a href=\"#section-2\">Đến mục 2</a>\n<h2 id=\"section-2\">Mục 2</h2>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-link", "html-button"],
+    "tags": ["link", "navigation", "anchor"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-abbr",
+    "slug": "abbr",
+    "category": "html",
+    "name": "<abbr>",
+    "title": "Thẻ <abbr> – Từ viết tắt",
+    "summary": "Đánh dấu từ viết tắt hoặc từ viết tắt ngắn.",
+    "syntax": "<abbr title=\"World Wide Web\">WWW</abbr>",
+    "description": "Thẻ `<abbr>` biểu thị một từ hoặc cụm từ viết tắt. Thuộc tính `title` cung cấp dạng đầy đủ, thường hiển thị khi rê chuột.",
+    "values": [
+      { "name": "title", "desc": "Dạng đầy đủ của từ viết tắt." }
+    ],
+    "examples": [
+      { "title": "Viết tắt HTML", "language": "html", "code": "<abbr title=\"HyperText Markup Language\">HTML</abbr>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-time", "html-span"],
+    "tags": ["text", "semantics"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-article",
+    "slug": "article",
+    "category": "html",
+    "name": "<article>",
+    "title": "Thẻ <article> – Bài viết độc lập",
+    "summary": "Đánh dấu nội dung độc lập, có thể phân phối riêng lẻ.",
+    "syntax": "<article>\n  <h2>Tiêu đề bài viết</h2>\n  <p>Nội dung...</p>\n</article>",
+    "description": "`<article>` đại diện cho một phần nội dung hoàn chỉnh, có ý nghĩa độc lập với phần còn lại của trang (bài blog, bình luận, thẻ sản phẩm...).",
+    "values": [],
+    "examples": [
+      { "title": "Bài viết blog", "language": "html", "code": "<article>\n  <h2>Tiêu đề bài viết</h2>\n  <p>Nội dung bài viết...</p>\n</article>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-section", "html-main", "html-aside"],
+    "tags": ["semantics", "layout", "content"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-aside",
+    "slug": "aside",
+    "category": "html",
+    "name": "<aside>",
+    "title": "Thẻ <aside> – Nội dung phụ",
+    "summary": "Đánh dấu nội dung phụ, liên quan gián tiếp tới nội dung chính.",
+    "syntax": "<aside>Nội dung bên lề</aside>",
+    "description": "`<aside>` dùng cho thanh bên, lời khuyên, quảng cáo hoặc bất cứ nội dung nào mang tính bổ sung cho nội dung chính.",
+    "values": [],
+    "examples": [
+      { "title": "Thanh bên", "language": "html", "code": "<aside>\n  <h3>Bài viết liên quan</h3>\n  <ul><li><a href=\"/a\">Bài A</a></li></ul>\n</aside>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-main", "html-section"],
+    "tags": ["semantics", "layout"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-audio",
+    "slug": "audio",
+    "category": "html",
+    "name": "<audio>",
+    "title": "Thẻ <audio> – Âm thanh",
+    "summary": "Nhúng nội dung âm thanh vào tài liệu.",
+    "syntax": "<audio controls src=\"file.mp3\"></audio>",
+    "description": "Thẻ `<audio>` cho phép phát file âm thanh. Nên cung cấp nhiều nguồn `<source>` với các định dạng khác nhau để tương thích trình duyệt.",
+    "values": [
+      { "name": "src", "desc": "Đường dẫn file âm thanh." },
+      { "name": "controls", "desc": "Hiện thanh điều khiển phát." },
+      { "name": "autoplay", "desc": "Tự phát khi sẵn sàng (thường bị chặn nếu có tiếng)." },
+      { "name": "loop", "desc": "Phát lặp lại." },
+      { "name": "muted", "desc": "Tắt tiếng ban đầu." }
+    ],
+    "examples": [
+      { "title": "Nhiều nguồn âm thanh", "language": "html", "code": "<audio controls>\n  <source src=\"sound.ogg\" type=\"audio/ogg\">\n  <source src=\"sound.mp3\" type=\"audio/mpeg\">\n  Trình duyệt không hỗ trợ audio.\n</audio>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-video", "html-source", "html-track"],
+    "tags": ["media", "audio"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-blockquote",
+    "slug": "blockquote",
+    "category": "html",
+    "name": "<blockquote>",
+    "title": "Thẻ <blockquote> – Trích dẫn khối",
+    "summary": "Đánh dấu một đoạn trích dẫn dài từ nguồn khác.",
+    "syntax": "<blockquote cite=\"url\">Nội dung trích dẫn</blockquote>",
+    "description": "`<blockquote>` biểu thị nội dung được trích từ nguồn khác. Dùng thuộc tính `cite` để ghi rõ nguồn gốc. Đối với trích dẫn ngắn trong dòng, dùng `<q>`.",
+    "values": [
+      { "name": "cite", "desc": "URL nguồn trích dẫn." }
+    ],
+    "examples": [
+      { "title": "Trích dẫn", "language": "html", "code": "<blockquote cite=\"https://example.com/quote\">\n  <p>Học là một hành trình suốt đời.</p>\n</blockquote>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-q", "html-p"],
+    "tags": ["text", "quote"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-br",
+    "slug": "br",
+    "category": "html",
+    "name": "<br>",
+    "title": "Thẻ <br> – Xuống dòng",
+    "summary": "Chèn một ngắt dòng trong văn bản.",
+    "syntax": "Dòng 1<br>Dòng 2",
+    "description": "`<br>` tạo một ngắt dòng đơn. Đây là thẻ rỗng (void element), không có thẻ đóng. Không lạm dụng `<br>` để tạo khoảng cách — hãy dùng CSS margin.",
+    "values": [],
+    "examples": [
+      { "title": "Ngắt dòng trong địa chỉ", "language": "html", "code": "<p>123 Đường ABC<br>Quận 1, TP.HCM</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-p", "html-hr"],
+    "tags": ["text", "formatting"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-button",
+    "slug": "button",
+    "category": "html",
+    "name": "<button>",
+    "title": "Thẻ <button> – Nút bấm",
+    "summary": "Tạo nút có thể click, dùng cho form hoặc hành động JavaScript.",
+    "syntax": "<button type=\"button\">Nhấn vào đây</button>",
+    "description": "Thẻ `<button>` tạo một nút tương tác. Luôn chỉ định `type` (`submit`, `reset` hoặc `button`) để tránh hành vi mặc định không mong muốn trong form.",
+    "values": [
+      { "name": "type", "desc": "submit (mặc định), reset, button." },
+      { "name": "disabled", "desc": "Vô hiệu hóa nút." },
+      { "name": "form", "desc": "Liên kết nút với form theo id." },
+      { "name": "name", "desc": "Tên nút khi gửi form." }
+    ],
+    "examples": [
+      { "title": "Nút gửi form", "language": "html", "code": "<form>\n  <button type=\"submit\">Gửi</button>\n  <button type=\"reset\" disabled>Đặt lại</button>\n</form>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-input", "html-form", "html-a"],
+    "tags": ["form", "interactive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-canvas",
+    "slug": "canvas",
+    "category": "html",
+    "name": "<canvas>",
+    "title": "Thẻ <canvas> – Vẽ đồ họa",
+    "summary": "Tạo vùng vẽ đồ họa 2D hoặc WebGL bằng JavaScript.",
+    "syntax": "<canvas id=\"myCanvas\" width=\"300\" height=\"150\"></canvas>",
+    "description": "`<canvas>` cung cấp một bitmap để vẽ bằng API JavaScript (CanvasRenderingContext2D hoặc WebGL). Nội dung bên trong thẻ được dùng làm phương án dự phòng.",
+    "values": [
+      { "name": "width", "desc": "Chiều rộng bitmap (px), mặc định 300." },
+      { "name": "height", "desc": "Chiều cao bitmap (px), mặc định 150." }
+    ],
+    "examples": [
+      { "title": "Vẽ hình chữ nhật", "language": "javascript", "code": "const canvas = document.getElementById('myCanvas');\nconst ctx = canvas.getContext('2d');\nctx.fillStyle = '#6366f1';\nctx.fillRect(10, 10, 100, 50);" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-svg", "html-img"],
+    "tags": ["graphics", "media", "api"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-code",
+    "slug": "code",
+    "category": "html",
+    "name": "<code>",
+    "title": "Thẻ <code> – Đoạn code",
+    "summary": "Đánh dấu một đoạn mã máy tính trong văn bản.",
+    "syntax": "<code>const x = 1;</code>",
+    "description": "`<code>` biểu thị một đoạn code ngắn. Kết hợp với `<pre>` để giữ nguyên khoảng trắng và xuống dòng cho khối code lớn.",
+    "values": [],
+    "examples": [
+      { "title": "Code inline và khối", "language": "html", "code": "<p>Dùng <code>Array.map()</code> để biến đổi mảng.</p>\n<pre><code>const a = [1, 2];\nconsole.log(a);</code></pre>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-pre", "html-kbd"],
+    "tags": ["text", "code"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-details",
+    "slug": "details",
+    "category": "html",
+    "name": "<details>",
+    "title": "Thẻ <details> – Nội dung mở rộng",
+    "summary": "Tạo khu vực ẩn/hiện nội dung mà không cần JavaScript.",
+    "syntax": "<details>\n  <summary>Tiêu đề</summary>\n  Nội dung chi tiết\n</details>",
+    "description": "`<details>` tạo một widget disclosure: người dùng click vào `<summary>` để mở hoặc đóng nội dung. Thuộc tính `open` đặt trạng thái ban đầu.",
+    "values": [
+      { "name": "open", "desc": "Hiển thị nội dung khi tải trang." },
+      { "name": "name", "desc": "Nhóm các details thành một nhóm exclusive (chỉ mở 1)." }
+    ],
+    "examples": [
+      { "title": "Câu hỏi thường gặp", "language": "html", "code": "<details>\n  <summary>Làm thế nào để đăng ký?</summary>\n  <p>Bấm vào nút Đăng ký ở góc phải.</p>\n</details>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-summary", "html-dialog"],
+    "tags": ["interactive", "ui"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-dialog",
+    "slug": "dialog",
+    "category": "html",
+    "name": "<dialog>",
+    "title": "Thẻ <dialog> – Hộp thoại",
+    "summary": "Tạo hộp thoại / modal native với API showModal().",
+    "syntax": "<dialog id=\"dlg\">Nội dung</dialog>",
+    "description": "`<dialog>` là phần tử hộp thoại native. Gọi `showModal()` để mở dạng modal (có backdrop và khóa focus) hoặc `show()` để mở không modal.",
+    "values": [
+      { "name": "open", "desc": "Hộp thoại đang mở." }
+    ],
+    "examples": [
+      { "title": "Mở modal", "language": "javascript", "code": "const dlg = document.querySelector('dialog');\ndlg.showModal();\ndlg.addEventListener('close', () => console.log('đã đóng'));" }
+    ],
+    "browserSupport": "Chrome 37+, Firefox 98+, Safari 15.4+",
+    "related": ["html-details", "html-button"],
+    "tags": ["ui", "modal", "api"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-div",
+    "slug": "div",
+    "category": "html",
+    "name": "<div>",
+    "title": "Thẻ <div> – Khối chung",
+    "summary": "Container khối không mang ngữ nghĩa, dùng để nhóm nội dung.",
+    "syntax": "<div class=\"container\">...</div>",
+    "description": "`<div>` là phần tử khối chung (generic), không có ý nghĩa ngữ nghĩa. Dùng khi không có thẻ ngữ nghĩa phù hợp; ưu tiên `<section>`, `<article>`, `<nav>`... khi có thể.",
+    "values": [],
+    "examples": [
+      { "title": "Nhóm nội dung", "language": "html", "code": "<div class=\"card\">\n  <h3>Tiêu đề</h3>\n  <p>Nội dung</p>\n</div>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-span", "html-section"],
+    "tags": ["layout", "generic"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-em",
+    "slug": "em",
+    "category": "html",
+    "name": "<em>",
+    "title": "Thẻ <em> – Nhấn mạnh",
+    "summary": "Đánh dấu nội dung được nhấn mạnh về mặt ngữ nghĩa.",
+    "syntax": "<em>nhấn mạnh</em>",
+    "description": "`<em>` biểu thị sự nhấn mạnh (emphasis), thường hiển thị chữ nghiêng. Khác với `<i>` (nghiêng về mặt trình bày), `<em>` mang ý nghĩa ngữ nghĩa cho trình đọc màn hình.",
+    "values": [],
+    "examples": [
+      { "title": "Nhấn mạnh", "language": "html", "code": "<p>Tôi <em>thực sự</em> muốn đi.</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-strong", "html-i"],
+    "tags": ["text", "emphasis"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-fieldset",
+    "slug": "fieldset",
+    "category": "html",
+    "name": "<fieldset>",
+    "title": "Thẻ <fieldset> – Nhóm điều khiển form",
+    "summary": "Nhóm các điều khiển form liên quan lại với nhau.",
+    "syntax": "<fieldset>\n  <legend>Thông tin cá nhân</legend>\n  ...\n</fieldset>",
+    "description": "`<fieldset>` nhóm các điều khiển form. Phần tử `<legend>` đầu tiên đóng vai trò nhãn cho cả nhóm, cải thiện khả năng truy cập.",
+    "values": [
+      { "name": "disabled", "desc": "Vô hiệu hóa toàn bộ điều khiển trong nhóm." },
+      { "name": "form", "desc": "Liên kết với form theo id." }
+    ],
+    "examples": [
+      { "title": "Nhóm radio", "language": "html", "code": "<fieldset>\n  <legend>Giới tính</legend>\n  <label><input type=\"radio\" name=\"gender\"> Nam</label>\n  <label><input type=\"radio\" name=\"gender\"> Nữ</label>\n</fieldset>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-legend", "html-form", "html-input"],
+    "tags": ["form", "accessibility"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-figure",
+    "slug": "figure",
+    "category": "html",
+    "name": "<figure>",
+    "title": "Thẻ <figure> – Hình ảnh có chú thích",
+    "summary": "Đóng gói nội dung tự chứa kèm chú thích <figcaption>.",
+    "syntax": "<figure>\n  <img src=\"...\" alt=\"...\">\n  <figcaption>Chú thích</figcaption>\n</figure>",
+    "description": "`<figure>` đại diện cho nội dung tự chứa (hình ảnh, sơ đồ, đoạn code...) thường kèm `<figcaption>` để mô tả.",
+    "values": [],
+    "examples": [
+      { "title": "Ảnh có chú thích", "language": "html", "code": "<figure>\n  <img src=\"chart.png\" alt=\"Biểu đồ doanh thu 2025\">\n  <figcaption>Biểu đồ doanh thu năm 2025.</figcaption>\n</figure>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-img", "html-picture"],
+    "tags": ["semantics", "media"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-footer",
+    "slug": "footer",
+    "category": "html",
+    "name": "<footer>",
+    "title": "Thẻ <footer> – Chân trang",
+    "summary": "Đánh dấu phần chân của trang hoặc của một section.",
+    "syntax": "<footer>Nội dung chân trang</footer>",
+    "description": "`<footer>` biểu thị chân của tài liệu hoặc của một phần nội dung, thường chứa tác giả, bản quyền, liên kết liên quan.",
+    "values": [],
+    "examples": [
+      { "title": "Chân trang", "language": "html", "code": "<footer>\n  <p>© 2025 HCJ Lookup. Bảo lưu mọi quyền.</p>\n</footer>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-header", "html-main", "html-nav"],
+    "tags": ["semantics", "layout"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-form",
+    "slug": "form",
+    "category": "html",
+    "name": "<form>",
+    "title": "Thẻ <form> – Biểu mẫu",
+    "summary": "Tạo biểu mẫu để gửi dữ liệu người dùng tới server.",
+    "syntax": "<form action=\"/submit\" method=\"post\">...</form>",
+    "description": "`<form>` đại diện cho một biểu mẫu HTML. Các thuộc tính `action` và `method` xác định nơi và cách dữ liệu được gửi đi. Có thể dùng `onsubmit` + `preventDefault()` để xử lý bằng JavaScript.",
+    "values": [
+      { "name": "action", "desc": "URL xử lý dữ liệu." },
+      { "name": "method", "desc": "get (mặc định) hoặc post." },
+      { "name": "enctype", "desc": "Kiểu mã hóa khi method=post (multipart/form-data cho file)." },
+      { "name": "autocomplete", "desc": "Bật/tắt tự động điền." }
+    ],
+    "examples": [
+      { "title": "Form đăng nhập", "language": "html", "code": "<form action=\"/login\" method=\"post\">\n  <label for=\"user\">Tên đăng nhập</label>\n  <input id=\"user\" name=\"user\" required>\n  <button type=\"submit\">Đăng nhập</button>\n</form>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-input", "html-button", "html-label", "html-textarea"],
+    "tags": ["form", "interactive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-h1",
+    "slug": "h1-h6",
+    "category": "html",
+    "name": "<h1>–<h6>",
+    "title": "Thẻ <h1> đến <h6> – Tiêu đề",
+    "summary": "Đánh dấu 6 cấp tiêu đề, từ quan trọng nhất đến ít quan trọng nhất.",
+    "syntax": "<h1>Tiêu đề chính</h1>\n<h2>Tiêu đề phụ</h2>",
+    "description": "Các thẻ `<h1>`–`<h6>` biểu thị tiêu đề với 6 cấp độ. Mỗi trang thường có một `<h1>` duy nhất. Không dùng thẻ tiêu đề chỉ để phóng chữ — hãy dùng CSS.",
+    "values": [],
+    "examples": [
+      { "title": "Cấu trúc tiêu đề", "language": "html", "code": "<h1>Tiêu đề trang</h1>\n<h2>Phần 1</h2>\n<h3>Phần 1.1</h3>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-p", "html-section"],
+    "tags": ["text", "heading", "seo"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-header",
+    "slug": "header",
+    "category": "html",
+    "name": "<header>",
+    "title": "Thẻ <header> – Đầu trang",
+    "summary": "Đánh dấu phần đầu của trang hoặc của một phần nội dung.",
+    "syntax": "<header>Nội dung đầu trang</header>",
+    "description": "`<header>` chứa nội dung giới thiệu hoặc navigation, thường là logo, tiêu đề trang và thanh điều hướng.",
+    "values": [],
+    "examples": [
+      { "title": "Header trang", "language": "html", "code": "<header>\n  <h1>HCJ Lookup</h1>\n  <nav><a href=\"/html\">HTML</a></nav>\n</header>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-footer", "html-nav", "html-main"],
+    "tags": ["semantics", "layout"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-hr",
+    "slug": "hr",
+    "category": "html",
+    "name": "<hr>",
+    "title": "Thẻ <hr> – Đường kẻ ngang",
+    "summary": "Tạo đường kẻ ngang phân tách các phần nội dung.",
+    "syntax": "<hr>",
+    "description": "`<hr>` biểu thị sự ngắt đoạn theo ngữ nghĩa (thematic break), hiển thị dưới dạng đường kẻ ngang. Đây là thẻ rỗng, không có thẻ đóng.",
+    "values": [],
+    "examples": [
+      { "title": "Phân tách nội dung", "language": "html", "code": "<p>Phần trước</p>\n<hr>\n<p>Phần sau</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-br", "html-section"],
+    "tags": ["text", "formatting"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-iframe",
+    "slug": "iframe",
+    "category": "html",
+    "name": "<iframe>",
+    "title": "Thẻ <iframe> – Nhúng tài liệu",
+    "summary": "Nhúng một tài liệu HTML khác vào trong trang hiện tại.",
+    "syntax": "<iframe src=\"https://example.com\" title=\"Mô tả\"></iframe>",
+    "description": "`<iframe>` tạo một khung nhúng (inline frame). Luôn cung cấp thuộc tính `title` để hỗ trợ trình đọc màn hình. Có thể dùng `sandbox` để hạn chế quyền của tài liệu nhúng.",
+    "values": [
+      { "name": "src", "desc": "URL tài liệu cần nhúng." },
+      { "name": "title", "desc": "Mô tả khung (bắt buộc để truy cập)." },
+      { "name": "width", "desc": "Chiều rộng khung." },
+      { "name": "height", "desc": "Chiều cao khung." },
+      { "name": "loading", "desc": "lazy hoặc eager." },
+      { "name": "allow", "desc": "Các tính năng được phép: camera, fullscreen..." },
+      { "name": "sandbox", "desc": "Áp dụng giới hạn bảo mật cho khung." }
+    ],
+    "examples": [
+      { "title": "Nhúng video YouTube", "language": "html", "code": "<iframe\n  width=\"560\" height=\"315\"\n  src=\"https://www.youtube.com/embed/VIDEO_ID\"\n  title=\"Video hướng dẫn\"\n  allowfullscreen\n></iframe>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-embed", "html-object"],
+    "tags": ["embed", "security"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-img",
+    "slug": "img",
+    "category": "html",
+    "name": "<img>",
+    "title": "Thẻ <img> – Hình ảnh",
+    "summary": "Nhúng hình ảnh vào tài liệu.",
+    "syntax": "<img src=\"image.jpg\" alt=\"Mô tả hình ảnh\">",
+    "description": "`<img>` nhúng một hình ảnh. Thuộc tính `alt` là bắt buộc về mặt truy cập: mô tả nội dung hình ảnh hoặc để trống (`alt=\"\"`) nếu ảnh chỉ mang tính trang trí. Dùng `loading=\"lazy\"` để tải chậm.",
+    "values": [
+      { "name": "src", "desc": "Đường dẫn tới file ảnh." },
+      { "name": "alt", "desc": "Văn bản thay thế khi ảnh không tải được." },
+      { "name": "width", "desc": "Chiều rộng (px)." },
+      { "name": "height", "desc": "Chiều cao (px)." },
+      { "name": "loading", "desc": "lazy hoặc eager." },
+      { "name": "srcset", "desc": "Danh sách ảnh cho các mật độ màn hình." },
+      { "name": "sizes", "desc": "Kích thước hiển thị dự kiến để chọn srcset." }
+    ],
+    "examples": [
+      { "title": "Ảnh responsive", "language": "html", "code": "<img\n  src=\"photo-800.jpg\"\n  srcset=\"photo-400.jpg 400w, photo-800.jpg 800w\"\n  sizes=\"(max-width: 600px) 400px, 800px\"\n  alt=\"Một bãi biển lúc hoàng hôn\"\n  loading=\"lazy\"\n>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-picture", "html-source", "html-figure"],
+    "tags": ["media", "image", "accessibility"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-input",
+    "slug": "input",
+    "category": "html",
+    "name": "<input>",
+    "title": "Thẻ <input> – Ô nhập liệu",
+    "summary": "Tạo điều khiển nhập liệu với nhiều kiểu khác nhau.",
+    "syntax": "<input type=\"text\" name=\"username\">",
+    "description": "`<input>` là điều khiển form đa năng. Thuộc tính `type` xác định kiểu (text, email, password, checkbox, radio, number, date, file...). Luôn dùng `<label>` hoặc `aria-label` để gán nhãn.",
+    "values": [
+      { "name": "type", "desc": "text, email, password, number, checkbox, radio, date, file, range..." },
+      { "name": "name", "desc": "Tên trường khi gửi form." },
+      { "name": "value", "desc": "Giá trị ban đầu." },
+      { "name": "placeholder", "desc": "Văn bản gợi ý (không thay thế label)." },
+      { "name": "required", "desc": "Bắt buộc nhập." },
+      { "name": "min", "desc": "Giá trị nhỏ nhất (number, date...)." },
+      { "name": "max", "desc": "Giá trị lớn nhất." },
+      { "name": "pattern", "desc": "Regex kiểm tra giá trị." },
+      { "name": "disabled", "desc": "Vô hiệu hóa ô nhập." }
+    ],
+    "examples": [
+      { "title": "Các kiểu input phổ biến", "language": "html", "code": "<input type=\"email\" name=\"email\" placeholder=\"you@site.com\" required>\n<input type=\"checkbox\" name=\"agree\" checked>\n<input type=\"range\" min=\"0\" max=\"100\" value=\"50\">" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-form", "html-label", "html-button", "html-textarea"],
+    "tags": ["form", "interactive", "input"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-label",
+    "slug": "label",
+    "category": "html",
+    "name": "<label>",
+    "title": "Thẻ <label> – Nhãn điều khiển",
+    "summary": "Gán nhãn văn bản cho một điều khiển form.",
+    "syntax": "<label for=\"email\">Email</label>\n<input id=\"email\" type=\"email\">",
+    "description": "`<label>` cải thiện khả năng truy cập. Thuộc tính `for` phải khớp với `id` của điều khiển, hoặc bạn có thể bọc điều khiển bên trong label.",
+    "values": [
+      { "name": "for", "desc": "Id của điều khiển mà nhãn này đại diện." }
+    ],
+    "examples": [
+      { "title": "Label cho input", "language": "html", "code": "<label for=\"name\">Họ tên:</label>\n<input id=\"name\" name=\"name\" type=\"text\">" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-input", "html-form", "html-fieldset"],
+    "tags": ["form", "accessibility"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-legend",
+    "slug": "legend",
+    "category": "html",
+    "name": "<legend>",
+    "title": "Thẻ <legend> – Nhãn nhóm form",
+    "summary": "Đặt nhãn cho một nhóm điều khiển trong <fieldset>.",
+    "syntax": "<fieldset><legend>Thông tin</legend>...</fieldset>",
+    "description": "`<legend>` đặt tiêu đề cho `<fieldset>` và được trình đọc màn hình đọc trước các điều khiển bên trong.",
+    "values": [],
+    "examples": [
+      { "title": "Nhãn nhóm", "language": "html", "code": "<fieldset>\n  <legend>Thông tin liên hệ</legend>\n  <input aria-label=\"Điện thoại\">\n</fieldset>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-fieldset", "html-form"],
+    "tags": ["form", "accessibility"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-li",
+    "slug": "li",
+    "category": "html",
+    "name": "<li>",
+    "title": "Thẻ <li> – Mục danh sách",
+    "summary": "Đại diện cho một mục trong danh sách <ul>, <ol> hoặc <menu>.",
+    "syntax": "<ul>\n  <li>Mục 1</li>\n  <li>Mục 2</li>\n</ul>",
+    "description": "`<li>` (list item) đại diện cho một mục trong danh sách. Phải nằm bên trong `<ul>`, `<ol>` hoặc `<menu>`. Thuộc tính `value` đặt số cho mục trong `<ol>`.",
+    "values": [
+      { "name": "value", "desc": "Giá trị số của mục trong danh sách có thứ tự." }
+    ],
+    "examples": [
+      { "title": "Danh sách có thứ tự", "language": "html", "code": "<ol>\n  <li value=\"3\">Mục ba</li>\n  <li>Mục bốn</li>\n</ol>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-ul", "html-ol"],
+    "tags": ["list", "semantics"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-link",
+    "slug": "link",
+    "category": "html",
+    "name": "<link>",
+    "title": "Thẻ <link> – Liên kết tài nguyên",
+    "summary": "Liên kết trang với tài nguyên ngoài, thường là stylesheet.",
+    "syntax": "<link rel=\"stylesheet\" href=\"style.css\">",
+    "description": "`<link>` xác định mối quan hệ giữa trang hiện tại và tài nguyên ngoài. Dùng phổ biến để tải CSS, favicon, preconnect hoặc preload.",
+    "values": [
+      { "name": "rel", "desc": "stylesheet, icon, preload, preconnect, canonical..." },
+      { "name": "href", "desc": "Đường dẫn tài nguyên." },
+      { "name": "media", "desc": "Áp dụng cho phương tiện cụ thể: screen, print." },
+      { "name": "as", "desc": "Kiểu tài nguyên khi dùng preload: script, style, font..." }
+    ],
+    "examples": [
+      { "title": "Tải CSS và preconnect font", "language": "html", "code": "<link rel=\"stylesheet\" href=\"/style.css\">\n<link rel=\"icon\" href=\"/favicon.svg\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-a", "html-style", "html-meta"],
+    "tags": ["head", "resource", "seo"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-main",
+    "slug": "main",
+    "category": "html",
+    "name": "<main>",
+    "title": "Thẻ <main> – Nội dung chính",
+    "summary": "Đánh dấu nội dung chính, duy nhất của tài liệu.",
+    "syntax": "<main>Nội dung chính của trang</main>",
+    "description": "`<main>` biểu thị nội dung chính của `<body>`. Mỗi trang chỉ nên có một thẻ `<main>` và không nằm bên trong `<article>`, `<aside>`, `<header>` hay `<footer>`.",
+    "values": [],
+    "examples": [
+      { "title": "Cấu trúc trang", "language": "html", "code": "<body>\n  <header>...</header>\n  <main>\n    <h1>Tiêu đề chính</h1>\n  </main>\n  <footer>...</footer>\n</body>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-header", "html-footer", "html-section"],
+    "tags": ["semantics", "layout", "accessibility"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-mark",
+    "slug": "mark",
+    "category": "html",
+    "name": "<mark>",
+    "title": "Thẻ <mark> – Đánh dấu văn bản",
+    "summary": "Đánh dấu / tô sáng văn bản có liên quan trong ngữ cảnh.",
+    "syntax": "<mark>văn bản được tô sáng</mark>",
+    "description": "`<mark>` biểu thị văn bản được đánh dấu để tham chiếu hoặc làm nổi bật, ví dụ kết quả tìm kiếm.",
+    "values": [],
+    "examples": [
+      { "title": "Kết quả tìm kiếm", "language": "html", "code": "<p>Kết quả cho từ khóa <mark>HTML</mark> trong trang.</p>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-strong", "html-em"],
+    "tags": ["text", "highlight"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-meta",
+    "slug": "meta",
+    "category": "html",
+    "name": "<meta>",
+    "title": "Thẻ <meta> – Siêu dữ liệu",
+    "summary": "Cung cấp thông tin mô tả về trang HTML.",
+    "syntax": "<meta name=\"description\" content=\"Mô tả trang\">",
+    "description": "`<meta>` cung cấp metadata như charset, viewport, mô tả SEO, hướng dẫn cho công cụ tìm kiếm. Đây là thẻ rỗng, thường nằm trong `<head>`.",
+    "values": [
+      { "name": "charset", "desc": "Bộ ký tự, thường là UTF-8." },
+      { "name": "name", "desc": "Tên metadata: description, viewport, author, robots." },
+      { "name": "content", "desc": "Giá trị metadata." },
+      { "name": "property", "desc": "Dùng cho Open Graph: og:title, og:image..." },
+      { "name": "http-equiv", "desc": "Mô phỏng HTTP header: refresh, content-security-policy." }
+    ],
+    "examples": [
+      { "title": "SEO cơ bản", "language": "html", "code": "<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"description\" content=\"Website tra cứu HTML CSS JS\">" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-head", "html-link", "html-title"],
+    "tags": ["head", "seo", "metadata"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-nav",
+    "slug": "nav",
+    "category": "html",
+    "name": "<nav>",
+    "title": "Thẻ <nav> – Khu vực điều hướng",
+    "summary": "Đánh dấu một khu vực chứa các liên kết điều hướng.",
+    "syntax": "<nav>\n  <a href=\"/\">Trang chủ</a>\n  <a href=\"/html\">HTML</a>\n</nav>",
+    "description": "`<nav>` biểu thị một phần của trang chứa các liên kết điều hướng (danh sách menu, thanh breadcrumb...). Không phải nhóm link nào cũng cần `<nav>` — chỉ các khối điều hướng chính.",
+    "values": [],
+    "examples": [
+      { "title": "Menu chính", "language": "html", "code": "<nav aria-label=\"Menu chính\">\n  <ul>\n    <li><a href=\"/html\">HTML</a></li>\n    <li><a href=\"/css\">CSS</a></li>\n    <li><a href=\"/js\">JS</a></li>\n  </ul>\n</nav>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-header", "html-a", "html-footer"],
+    "tags": ["semantics", "navigation"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-ol",
+    "slug": "ol",
+    "category": "html",
+    "name": "<ol>",
+    "title": "Thẻ <ol> – Danh sách có thứ tự",
+    "summary": "Tạo danh sách các mục được đánh số theo thứ tự.",
+    "syntax": "<ol>\n  <li>Bước 1</li>\n  <li>Bước 2</li>\n</ol>",
+    "description": "`<ol>` (ordered list) tạo danh sách có thứ tự. Các thuộc tính `start`, `reversed`, `type` điều khiển cách đánh số.",
+    "values": [
+      { "name": "start", "desc": "Số bắt đầu." },
+      { "name": "reversed", "desc": "Đánh số ngược lại." },
+      { "name": "type", "desc": "Kiểu đánh số: 1, a, A, i, I." }
+    ],
+    "examples": [
+      { "title": "Các bước làm việc", "language": "html", "code": "<ol start=\"5\">\n  <li>Bước 5</li>\n  <li>Bước 6</li>\n</ol>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-ul", "html-li"],
+    "tags": ["list", "semantics"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-ul",
+    "slug": "ul",
+    "category": "html",
+    "name": "<ul>",
+    "title": "Thẻ <ul> – Danh sách không thứ tự",
+    "summary": "Tạo danh sách các mục không theo thứ tự cụ thể.",
+    "syntax": "<ul>\n  <li>Mục A</li>\n  <li>Mục B</li>\n</ul>",
+    "description": "`<ul>` (unordered list) tạo danh sách các mục không có thứ tự quan trọng. Mỗi mục là một `<li>`.",
+    "values": [],
+    "examples": [
+      { "title": "Danh sách tính năng", "language": "html", "code": "<ul>\n  <li>Tìm kiếm nhanh</li>\n  <li>Dark mode</li>\n</ul>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-ol", "html-li"],
+    "tags": ["list", "semantics"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-option",
+    "slug": "option",
+    "category": "html",
+    "name": "<option>",
+    "title": "Thẻ <option> – Tùy chọn trong select",
+    "summary": "Đại diện cho một lựa chọn trong danh sách <select>.",
+    "syntax": "<select>\n  <option value=\"js\">JavaScript</option>\n</select>",
+    "description": "`<option>` xác định một mục trong `<select>`, `<optgroup>` hoặc `<datalist>`. Thuộc tính `value` là giá trị được gửi khi form được submit.",
+    "values": [
+      { "name": "value", "desc": "Giá trị gửi đi." },
+      { "name": "selected", "desc": "Chọn mục này ban đầu." },
+      { "name": "disabled", "desc": "Vô hiệu hóa mục." },
+      { "name": "label", "desc": "Nhãn rút gọn hiển thị." }
+    ],
+    "examples": [
+      { "title": "Select ngôn ngữ", "language": "html", "code": "<select name=\"lang\">\n  <option value=\"html\">HTML</option>\n  <option value=\"css\" selected>CSS</option>\n  <option value=\"js\">JavaScript</option>\n</select>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-select", "html-datalist"],
+    "tags": ["form", "select"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-select",
+    "slug": "select",
+    "category": "html",
+    "name": "<select>",
+    "title": "Thẻ <select> – Danh sách chọn",
+    "summary": "Tạo điều khiển danh sách thả xuống.",
+    "syntax": "<select name=\"category\">\n  <option value=\"html\">HTML</option>\n</select>",
+    "description": "`<select>` tạo danh sách thả xuống gồm các `<option>`. Dùng thuộc tính `multiple` để cho phép chọn nhiều mục.",
+    "values": [
+      { "name": "name", "desc": "Tên trường khi gửi form." },
+      { "name": "multiple", "desc": "Cho phép chọn nhiều mục." },
+      { "name": "size", "desc": "Số dòng hiển thị." },
+      { "name": "disabled", "desc": "Vô hiệu hóa điều khiển." }
+    ],
+    "examples": [
+      { "title": "Chọn nhiều", "language": "html", "code": "<select name=\"skills\" multiple size=\"3\">\n  <option>HTML</option>\n  <option>CSS</option>\n  <option>JS</option>\n</select>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-option", "html-datalist", "html-form"],
+    "tags": ["form", "interactive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-p",
+    "slug": "p",
+    "category": "html",
+    "name": "<p>",
+    "title": "Thẻ <p> – Đoạn văn bản",
+    "summary": "Đại diện cho một đoạn văn bản.",
+    "syntax": "<p>Đây là một đoạn văn bản.</p>",
+    "description": "`<p>` biểu thị một đoạn văn. Trình duyệt tự động thêm khoảng trống trước/sau; không dùng `<p>` cho tiêu đề hay danh sách.",
+    "values": [],
+    "examples": [
+      { "title": "Đoạn văn", "language": "html", "code": "<p>HTML là ngôn ngữ đánh dấu dùng để cấu trúc trang web.</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-br", "html-h1", "html-div"],
+    "tags": ["text", "content"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-picture",
+    "slug": "picture",
+    "category": "html",
+    "name": "<picture>",
+    "title": "Thẻ <picture> – Ảnh đa nguồn",
+    "summary": "Container cho phép chọn nguồn ảnh theo điều kiện media.",
+    "syntax": "<picture>\n  <source media=\"(min-width: 800px)\" srcset=\"big.jpg\">\n  <img src=\"small.jpg\" alt=\"...\">\n</picture>",
+    "description": "`<picture>` chứa một hoặc nhiều `<source>` và một `<img>`. Trình duyệt chọn nguồn phù hợp đầu tiên, hữu ích cho art direction hoặc định dạng ảnh hiện đại (WebP/AVIF).",
+    "values": [],
+    "examples": [
+      { "title": "Ảnh theo kích thước màn hình", "language": "html", "code": "<picture>\n  <source media=\"(min-width: 800px)\" srcset=\"large.webp\" type=\"image/webp\">\n  <source media=\"(max-width: 799px)\" srcset=\"small.webp\" type=\"image/webp\">\n  <img src=\"fallback.jpg\" alt=\"Mô tả ảnh\">\n</picture>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-img", "html-source"],
+    "tags": ["media", "responsive", "image"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-pre",
+    "slug": "pre",
+    "category": "html",
+    "name": "<pre>",
+    "title": "Thẻ <pre> – Văn bản định dạng sẵn",
+    "summary": "Giữ nguyên khoảng trắng và xuống dòng của văn bản.",
+    "syntax": "<pre>Nội dung\n  giữ nguyên</pre>",
+    "description": "`<pre>` (preformatted text) hiển thị văn bản đúng như trong source, thường dùng với `<code>` để hiển thị đoạn code.",
+    "values": [],
+    "examples": [
+      { "title": "Khối code", "language": "html", "code": "<pre><code>function hello() {\n  console.log('Hi');\n}</code></pre>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-code", "html-br"],
+    "tags": ["text", "code"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-progress",
+    "slug": "progress",
+    "category": "html",
+    "name": "<progress>",
+    "title": "Thẻ <progress> – Thanh tiến trình",
+    "summary": "Hiển thị mức độ hoàn thành của một tác vụ.",
+    "syntax": "<progress value=\"70\" max=\"100\"></progress>",
+    "description": "`<progress>` biểu thị tiến trình. Nếu có `value`, nó xác định mức hoàn thành; nếu không có, thanh ở trạng thái indeterminate.",
+    "values": [
+      { "name": "value", "desc": "Giá trị hiện tại." },
+      { "name": "max", "desc": "Giá trị tối đa, mặc định là 1." }
+    ],
+    "examples": [
+      { "title": "Tiến trình tải", "language": "html", "code": "<label for=\"load\">Đang tải...</label>\n<progress id=\"load\" value=\"35\" max=\"100\">35%</progress>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-meter", "html-input"],
+    "tags": ["form", "ui"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-script",
+    "slug": "script",
+    "category": "html",
+    "name": "<script>",
+    "title": "Thẻ <script> – Nhúng JavaScript",
+    "summary": "Nhúng hoặc tải mã JavaScript vào trang.",
+    "syntax": "<script src=\"app.js\" defer></script>",
+    "description": "`<script>` nhúng code JS inline hoặc tải file JS ngoài. Dùng `defer` để thực thi sau khi parse HTML, `async` để tải bất đồng bộ. `type=\"module\"` cho phép dùng import/export.",
+    "values": [
+      { "name": "src", "desc": "Đường dẫn file JS." },
+      { "name": "type", "desc": "module, application/json, importmap..." },
+      { "name": "defer", "desc": "Thực thi sau khi HTML được parse, theo thứ tự." },
+      { "name": "async", "desc": "Tải và thực thi ngay khi sẵn sàng." },
+      { "name": "nomodule", "desc": "Chỉ chạy trên trình duyệt không hỗ trợ module." },
+      { "name": "integrity", "desc": "Mã SRI kiểm tra toàn vẹn file." }
+    ],
+    "examples": [
+      { "title": "Module với defer", "language": "html", "code": "<script type=\"module\" src=\"/src/main.jsx\"></script>\n<script src=\"https://cdn.example.com/lib.js\" defer></script>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-style", "html-link", "html-noscript"],
+    "tags": ["script", "head", "performance"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-section",
+    "slug": "section",
+    "category": "html",
+    "name": "<section>",
+    "title": "Thẻ <section> – Phần nội dung",
+    "summary": "Đánh dấu một phần nội dung độc lập trong tài liệu.",
+    "syntax": "<section>\n  <h2>Tiêu đề phần</h2>\n  ...\n</section>",
+    "description": "`<section>` biểu thị một phần nội dung có chủ đề riêng, thường có tiêu đề. Khác với `<article>`, một `<section>` không nhất thiết phải đứng độc lập.",
+    "values": [],
+    "examples": [
+      { "title": "Các phần trang", "language": "html", "code": "<main>\n  <section><h2>Giới thiệu</h2></section>\n  <section><h2>Tính năng</h2></section>\n</main>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-article", "html-main", "html-div"],
+    "tags": ["semantics", "layout"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-span",
+    "slug": "span",
+    "category": "html",
+    "name": "<span>",
+    "title": "Thẻ <span> – Khối inline chung",
+    "summary": "Container inline không mang ngữ nghĩa, dùng để nhóm nội dung.",
+    "syntax": "<span class=\"highlight\">text</span>",
+    "description": "`<span>` là phần tử inline chung, thường dùng để áp dụng CSS hoặc JavaScript cho một đoạn văn bản ngắn.",
+    "values": [],
+    "examples": [
+      { "title": "Tô màu một từ", "language": "html", "code": "<p>Giá <span class=\"price\">99.000đ</span> hôm nay.</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-div", "html-mark", "html-code"],
+    "tags": ["text", "generic", "inline"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-strong",
+    "slug": "strong",
+    "category": "html",
+    "name": "<strong>",
+    "title": "Thẻ <strong> – Quan trọng",
+    "summary": "Đánh dấu văn bản có tầm quan trọng cao.",
+    "syntax": "<strong>văn bản quan trọng</strong>",
+    "description": "`<strong>` biểu thị nội dung quan trọng (strong importance), thường hiển thị chữ đậm. Khác với `<b>` chỉ trình bày đậm về mặt thị giác.",
+    "values": [],
+    "examples": [
+      { "title": "Cảnh báo", "language": "html", "code": "<p><strong>Cảnh báo:</strong> Không chia sẻ mật khẩu.</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-em", "html-b"],
+    "tags": ["text", "importance"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-style",
+    "slug": "style",
+    "category": "html",
+    "name": "<style>",
+    "title": "Thẻ <style> – CSS nội bộ",
+    "summary": "Nhúng CSS trực tiếp vào tài liệu HTML.",
+    "syntax": "<style>\n  body { color: #111; }\n</style>",
+    "description": "`<style>` chứa các quy tắc CSS áp dụng cho trang. Với dự án lớn, nên dùng file CSS ngoài qua `<link rel=\"stylesheet\">` để dễ bảo trì và cache.",
+    "values": [
+      { "name": "media", "desc": "Áp dụng CSS cho phương tiện cụ thể: screen, print." },
+      { "name": "scoped", "desc": "(Deprecated) Giới hạn phạm vi áp dụng." }
+    ],
+    "examples": [
+      { "title": "CSS inline", "language": "html", "code": "<style>\n  .highlight { background: #fef08a; }\n</style>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-link", "html-script"],
+    "tags": ["css", "head", "style"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-summary",
+    "slug": "summary",
+    "category": "html",
+    "name": "<summary>",
+    "title": "Thẻ <summary> – Tiêu đề mở rộng",
+    "summary": "Đặt tiêu đề hiển thị cho phần tử <details>.",
+    "syntax": "<details>\n  <summary>Tiêu đề</summary>\n  Nội dung\n</details>",
+    "description": "`<summary>` là phần tử đầu tiên bên trong `<details>`, đóng vai trò nhãn có thể click để mở/đóng nội dung chi tiết.",
+    "values": [],
+    "examples": [
+      { "title": "FAQ", "language": "html", "code": "<details>\n  <summary>Bạn có hỗ trợ dark mode không?</summary>\n  <p>Có, hãy bấm biểu tượng mặt trăng.</p>\n</details>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-details"],
+    "tags": ["interactive", "ui"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-table",
+    "slug": "table",
+    "category": "html",
+    "name": "<table>",
+    "title": "Thẻ <table> – Bảng dữ liệu",
+    "summary": "Hiển thị dữ liệu dạng bảng với hàng và cột.",
+    "syntax": "<table>\n  <thead><tr><th>Tiêu đề</th></tr></thead>\n  <tbody><tr><td>Dữ liệu</td></tr></tbody>\n</table>",
+    "description": "`<table>` biểu thị dữ liệu dạng bảng. Các thẻ con điển hình: `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>`. Không dùng bảng để tạo layout.",
+    "values": [],
+    "examples": [
+      { "title": "Bảng đơn giản", "language": "html", "code": "<table>\n  <thead>\n    <tr><th>Tên</th><th>Giá</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>HTML</td><td>Miễn phí</td></tr>\n  </tbody>\n</table>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-th", "html-td", "html-thead"],
+    "tags": ["table", "data"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-td",
+    "slug": "td",
+    "category": "html",
+    "name": "<td>",
+    "title": "Thẻ <td> – Ô dữ liệu",
+    "summary": "Đại diện cho một ô dữ liệu trong bảng.",
+    "syntax": "<tr><td>Giá trị</td></tr>",
+    "description": "`<td>` (table data) xác định một ô chứa dữ liệu trong `<tr>`. Dùng `<th>` cho ô tiêu đề.",
+    "values": [
+      { "name": "colspan", "desc": "Số cột mà ô này chiếm." },
+      { "name": "rowspan", "desc": "Số hàng mà ô này chiếm." }
+    ],
+    "examples": [
+      { "title": "Ô gộp cột", "language": "html", "code": "<tr>\n  <td colspan=\"2\">Gộp 2 cột</td>\n</tr>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-table", "html-th", "html-tr"],
+    "tags": ["table", "data"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-th",
+    "slug": "th",
+    "category": "html",
+    "name": "<th>",
+    "title": "Thẻ <th> – Ô tiêu đề",
+    "summary": "Đại diện cho một ô tiêu đề trong bảng.",
+    "syntax": "<tr><th scope=\"col\">Tên</th></tr>",
+    "description": "`<th>` (table header) xác định một ô tiêu đề. Thuộc tính `scope` giúp trình đọc màn hình hiểu tiêu đề áp dụng cho hàng hay cột nào.",
+    "values": [
+      { "name": "scope", "desc": "col, row, colgroup, rowgroup." },
+      { "name": "colspan", "desc": "Số cột chiếm." },
+      { "name": "rowspan", "desc": "Số hàng chiếm." }
+    ],
+    "examples": [
+      { "title": "Tiêu đề cột", "language": "html", "code": "<thead>\n  <tr>\n    <th scope=\"col\">Tên</th>\n    <th scope=\"col\">Tuổi</th>\n  </tr>\n</thead>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-table", "html-td"],
+    "tags": ["table", "accessibility"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-textarea",
+    "slug": "textarea",
+    "category": "html",
+    "name": "<textarea>",
+    "title": "Thẻ <textarea> – Ô nhập nhiều dòng",
+    "summary": "Tạo điều khiển nhập văn bản nhiều dòng.",
+    "syntax": "<textarea name=\"message\" rows=\"4\"></textarea>",
+    "description": "`<textarea>` tạo ô nhập văn bản nhiều dòng. Dùng `rows` và `cols` để gợi ý kích thước, nhưng nên dùng CSS để kiểm soát chính xác.",
+    "values": [
+      { "name": "name", "desc": "Tên trường khi gửi form." },
+      { "name": "rows", "desc": "Số dòng hiển thị." },
+      { "name": "cols", "desc": "Số cột hiển thị." },
+      { "name": "placeholder", "desc": "Văn bản gợi ý." },
+      { "name": "required", "desc": "Bắt buộc nhập." }
+    ],
+    "examples": [
+      { "title": "Ô nhập bình luận", "language": "html", "code": "<label for=\"msg\">Bình luận</label>\n<textarea id=\"msg\" name=\"message\" rows=\"4\" placeholder=\"Viết bình luận...\"></textarea>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-input", "html-form", "html-label"],
+    "tags": ["form", "input"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-time",
+    "slug": "time",
+    "category": "html",
+    "name": "<time>",
+    "title": "Thẻ <time> – Thời gian",
+    "summary": "Đánh dấu thời điểm hoặc khoảng thời gian theo định dạng máy đọc được.",
+    "syntax": "<time datetime=\"2025-01-01\">1/1/2025</time>",
+    "description": "`<time>` biểu thị một thời điểm cụ thể. Thuộc tính `datetime` cung cấp giá trị ISO 8601 để máy hiểu, trong khi nội dung hiển thị cho người dùng.",
+    "values": [
+      { "name": "datetime", "desc": "Giá trị thời gian theo ISO 8601." }
+    ],
+    "examples": [
+      { "title": "Ngày đăng bài", "language": "html", "code": "Đăng lúc <time datetime=\"2025-01-01T09:30\">9:30 sáng 1/1/2025</time>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-abbr", "html-mark"],
+    "tags": ["text", "semantics", "datetime"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-video",
+    "slug": "video",
+    "category": "html",
+    "name": "<video>",
+    "title": "Thẻ <video> – Video",
+    "summary": "Nhúng nội dung video vào tài liệu.",
+    "syntax": "<video controls src=\"movie.mp4\"></video>",
+    "description": "Thẻ `<video>` cho phép phát video. Nên cung cấp nhiều nguồn `<source>` và một `<track>` cho phụ đề. Dùng `poster` để hiển thị ảnh đại diện trước khi phát.",
+    "values": [
+      { "name": "src", "desc": "Đường dẫn file video." },
+      { "name": "controls", "desc": "Hiện thanh điều khiển." },
+      { "name": "poster", "desc": "Ảnh hiển thị trước khi video phát." },
+      { "name": "autoplay", "desc": "Tự động phát (thường cần muted)." },
+      { "name": "loop", "desc": "Phát lặp." },
+      { "name": "muted", "desc": "Tắt tiếng." },
+      { "name": "playsinline", "desc": "Phát inline trên iOS thay vì full screen." }
+    ],
+    "examples": [
+      { "title": "Video với phụ đề", "language": "html", "code": "<video controls poster=\"poster.jpg\">\n  <source src=\"movie.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"captions.vtt\" srclang=\"vi\" label=\"Tiếng Việt\">\n</video>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-audio", "html-source", "html-track"],
+    "tags": ["media", "video"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-event-onclick",
+    "slug": "onclick",
+    "category": "html",
+    "name": "onclick",
+    "title": "Sự kiện onclick",
+    "summary": "Thuộc tính sự kiện chạy khi phần tử được click.",
+    "syntax": "<button onclick=\"handleClick()\">Click</button>",
+    "description": "`onclick` là thuộc tính sự kiện HTML gắn hàm xử lý cho sự kiện click. Trong thực tế, nên dùng `addEventListener('click', ...)` trong JavaScript để tách biệt cấu trúc và hành vi.",
+    "values": [],
+    "examples": [
+      { "title": "Inline handler", "language": "html", "code": "<button onclick=\"alert('Đã click!')\">Click me</button>" },
+      { "title": "Khuyến nghị addEventListener", "language": "javascript", "code": "document.querySelector('button').addEventListener('click', () => {\n  console.log('Đã click!');\n});" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-button", "js-event-target"],
+    "tags": ["event", "dom", "interactive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-source",
+    "slug": "source",
+    "category": "html",
+    "name": "<source>",
+    "title": "Thẻ <source> – Nguồn phương tiện",
+    "summary": "Cung cấp nhiều nguồn file cho <picture>, <audio> hoặc <video>.",
+    "syntax": "<source src=\"file.webm\" type=\"video/webm\">",
+    "description": "`<source>` cho phép chỉ định nhiều phiên bản của cùng một nội dung media. Trình duyệt chọn nguồn đầu tiên mà nó hỗ trợ. Phải đặt trước `<img>` trong `<picture>`.",
+    "values": [
+      { "name": "src", "desc": "Đường dẫn file." },
+      { "name": "srcset", "desc": "Danh sách ảnh kèm descriptor (dùng trong <picture>)." },
+      { "name": "type", "desc": "Kiểu MIME để trình duyệt kiểm tra hỗ trợ." },
+      { "name": "media", "desc": "Media query điều kiện chọn nguồn." }
+    ],
+    "examples": [
+      { "title": "Video đa định dạng", "language": "html", "code": "<video controls>\n  <source src=\"movie.webm\" type=\"video/webm\">\n  <source src=\"movie.mp4\" type=\"video/mp4\">\n</video>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-picture", "html-audio", "html-video", "html-img"],
+    "tags": ["media", "responsive"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-track",
+    "slug": "track",
+    "category": "html",
+    "name": "<track>",
+    "title": "Thẻ <track> – Phụ đề",
+    "summary": "Thêm phụ đề hoặc văn bản theo dõi cho <audio> và <video>.",
+    "syntax": "<track kind=\"captions\" src=\"sub.vtt\" srclang=\"vi\" label=\"Tiếng Việt\">",
+    "description": "`<track>` chỉ định track văn bản (phụ đề, chú thích...) cho media. File thường ở định dạng WebVTT (.vtt).",
+    "values": [
+      { "name": "kind", "desc": "captions, subtitles, descriptions, chapters, metadata." },
+      { "name": "src", "desc": "Đường dẫn file .vtt." },
+      { "name": "srclang", "desc": "Ngôn ngữ của track." },
+      { "name": "label", "desc": "Tên hiển thị cho người dùng." },
+      { "name": "default", "desc": "Track mặc định được bật." }
+    ],
+    "examples": [
+      { "title": "Phụ đề tiếng Việt", "language": "html", "code": "<video controls src=\"movie.mp4\">\n  <track kind=\"captions\" src=\"vi.vtt\" srclang=\"vi\" label=\"Tiếng Việt\" default>\n</video>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-video", "html-audio"],
+    "tags": ["media", "accessibility"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-q",
+    "slug": "q",
+    "category": "html",
+    "name": "<q>",
+    "title": "Thẻ <q> – Trích dẫn ngắn",
+    "summary": "Đánh dấu trích dẫn ngắn nằm trong dòng văn bản.",
+    "syntax": "<q cite=\"url\">trích dẫn ngắn</q>",
+    "description": "`<q>` biểu thị trích dẫn ngắn. Trình duyệt thường tự thêm dấu ngoặc kép. Dùng `<blockquote>` cho trích dẫn dài dạng khối.",
+    "values": [
+      { "name": "cite", "desc": "URL nguồn trích dẫn." }
+    ],
+    "examples": [
+      { "title": "Trích dẫn trong câu", "language": "html", "code": "<p>Anh ấy nói <q cite=\"https://example.com\">Tôi sẽ quay lại</q>.</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-blockquote", "html-cite"],
+    "tags": ["text", "quote"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-svg",
+    "slug": "svg",
+    "category": "html",
+    "name": "<svg>",
+    "title": "Thẻ <svg> – Đồ họa vector",
+    "summary": "Nhúng đồ họa vector SVG trực tiếp vào tài liệu.",
+    "syntax": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">...</svg>",
+    "description": "`<svg>` tạo hình ảnh vector resolution-independent. Khác với `<canvas>` (bitmap), SVG là DOM-based nên có thể style bằng CSS và tương tác bằng JavaScript.",
+    "values": [
+      { "name": "viewBox", "desc": "Hệ tọa độ ảo của hình." },
+      { "name": "width", "desc": "Chiều rộng hiển thị." },
+      { "name": "height", "desc": "Chiều cao hiển thị." },
+      { "name": "fill", "desc": "Màu tô bên trong." },
+      { "name": "stroke", "desc": "Màu đường viền." }
+    ],
+    "examples": [
+      { "title": "Hình tròn", "language": "html", "code": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\">\n  <circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#6366f1\" />\n</svg>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-canvas", "html-img"],
+    "tags": ["graphics", "vector", "svg"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-kbd",
+    "slug": "kbd",
+    "category": "html",
+    "name": "<kbd>",
+    "title": "Thẻ <kbd> – Phím bàn phím",
+    "summary": "Đánh dấu input từ bàn phím hoặc thiết bị điều khiển.",
+    "syntax": "<kbd>Ctrl</kbd> + <kbd>K</kbd>",
+    "description": "`<kbd>` biểu thị một phím bàn phím, thường hiển thị với font monospace. Thường kết hợp với `<samp>` để hiển thị输出 của hệ thống.",
+    "values": [],
+    "examples": [
+      { "title": "Phím tắt", "language": "html", "code": "<p>Nhấn <kbd>Ctrl</kbd> + <kbd>K</kbd> để tìm kiếm.</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-code", "html-samp"],
+    "tags": ["text", "keyboard"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-i",
+    "slug": "i",
+    "category": "html",
+    "name": "<i>",
+    "title": "Thẻ <i> – Nghiêng về mặt trình bày",
+    "summary": "Hiển thị văn bản nghiêng mà không mang ý nghĩa nhấn mạnh.",
+    "syntax": "<i>văn bản nghiêng</i>",
+    "description": "`<i>` đại diện cho văn bản nghiêng về mặt thị giác (thuật ngữ kỹ thuật, tên loài, suy nghĩ...). Dùng `<em>` khi muốn nhấn mạnh về ngữ nghĩa.",
+    "values": [],
+    "examples": [
+      { "title": "Thuật ngữ", "language": "html", "code": "<p>Thuật ngữ <i>hoisting</i> thường gây nhầm lẫn.</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-em", "html-strong"],
+    "tags": ["text", "formatting"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-b",
+    "slug": "b",
+    "category": "html",
+    "name": "<b>",
+    "title": "Thẻ <b> – Đậm về mặt trình bày",
+    "summary": "Hiển thị văn bản đậm mà không mang ý nghĩa quan trọng.",
+    "syntax": "<b>văn bản đậm</b>",
+    "description": "`<b>` làm chữ đậm về mặt thị giác (tên sản phẩm, từ khóa...). Dùng `<strong>` khi cần biểu thị tầm quan trọng về ngữ nghĩa.",
+    "values": [],
+    "examples": [
+      { "title": "Nhấn mạnh thị giác", "language": "html", "code": "<p>Sản phẩm <b>HCJ Lookup</b> rất hữu ích.</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-strong", "html-i"],
+    "tags": ["text", "formatting"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-embed",
+    "slug": "embed",
+    "category": "html",
+    "name": "<embed>",
+    "title": "Thẻ <embed> – Nhúng nội dung ngoài",
+    "summary": "Nhúng nội dung từ một ứng dụng hoặc tài nguyên bên ngoài.",
+    "syntax": "<embed src=\"file.pdf\" type=\"application/pdf\" width=\"600\" height=\"400\">",
+    "description": "`<embed>` là thẻ rỗng nhúng nội dung do plugin xử lý (PDF, flash cũ...). Ngày nay phần lớn trường hợp dùng `<iframe>` hoặc `<object>` thay thế.",
+    "values": [
+      { "name": "src", "desc": "Đường dẫn tài nguyên." },
+      { "name": "type", "desc": "Kiểu MIME của nội dung." },
+      { "name": "width", "desc": "Chiều rộng." },
+      { "name": "height", "desc": "Chiều cao." }
+    ],
+    "examples": [
+      { "title": "Nhúng PDF", "language": "html", "code": "<embed src=\"document.pdf\" type=\"application/pdf\" width=\"600\" height=\"400\">" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-iframe", "html-object"],
+    "tags": ["embed", "media"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-object",
+    "slug": "object",
+    "category": "html",
+    "name": "<object>",
+    "title": "Thẻ <object> – Đối tượng nhúng",
+    "summary": "Nhúng tài nguyên ngoài kèm nội dung dự phòng.",
+    "syntax": "<object data=\"file.swf\" type=\"application/x-shockwave-flash\">Fallback</object>",
+    "description": "`<object>` đại diện cho một tài nguyên bên ngoài. Nội dung bên trong được dùng làm phương án dự phòng khi không tải được. Linh hoạt hơn `<embed>`.",
+    "values": [
+      { "name": "data", "desc": "Đường dẫn tài nguyên." },
+      { "name": "type", "desc": "Kiểu MIME." },
+      { "name": "width", "desc": "Chiều rộng." },
+      { "name": "height", "desc": "Chiều cao." }
+    ],
+    "examples": [
+      { "title": "Nhúng với fallback", "language": "html", "code": "<object data=\"app.html\" type=\"text/html\" width=\"400\" height=\"300\">\n  <p>Trình duyệt không hỗ trợ object.</p>\n</object>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-iframe", "html-embed"],
+    "tags": ["embed", "media"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-head",
+    "slug": "head",
+    "category": "html",
+    "name": "<head>",
+    "title": "Thẻ <head> – Phần đầu tài liệu",
+    "summary": "Chứa siêu dữ liệu, CSS và script trước nội dung <body>.",
+    "syntax": "<head>\n  <meta charset=\"UTF-8\">\n  <title>Tiêu đề</title>\n</head>",
+    "description": "`<head>` chứa thông tin về tài liệu: charset, title, meta, link stylesheet, script. Nội dung trong head không hiển thị trực tiếp cho người dùng.",
+    "values": [],
+    "examples": [
+      { "title": "Head chuẩn", "language": "html", "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Trang chủ</title>\n</head>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-meta", "html-title", "html-link"],
+    "tags": ["document", "metadata"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-title",
+    "slug": "title",
+    "category": "html",
+    "name": "<title>",
+    "title": "Thẻ <title> – Tiêu đề trang",
+    "summary": "Xác định tiêu đề hiển thị trên tab trình duyệt.",
+    "syntax": "<title>Tiêu đề trang</title>",
+    "description": "`<title>` đặt tên cho tài liệu, hiển thị trên tab và trong kết quả tìm kiếm. Mỗi trang nên có một tiêu đề ngắn, mô tả đúng nội dung. Bắt buộc nằm trong `<head>`.",
+    "values": [],
+    "examples": [
+      { "title": "Tiêu đề SEO", "language": "html", "code": "<title>HCJ Lookup — Tra cứu HTML CSS JS</title>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-head", "html-meta"],
+    "tags": ["document", "seo"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-datalist",
+    "slug": "datalist",
+    "category": "html",
+    "name": "<datalist>",
+    "title": "Thẻ <datalist> – Danh sách gợi ý",
+    "summary": "Cung cấp danh sách gợi ý tự động cho ô <input>.",
+    "syntax": "<input list=\"browsers\">\n<datalist id=\"browsers\">\n  <option value=\"Chrome\">\n</datalist>",
+    "description": "`<datalist>` chứa các `<option>` làm gợi ý cho input. Liên kết bằng thuộc tính `list` trên input trỏ tới `id` của datalist.",
+    "values": [],
+    "examples": [
+      { "title": "Gợi ý trình duyệt", "language": "html", "code": "<label for=\"browser\">Trình duyệt</label>\n<input id=\"browser\" list=\"browsers\">\n<datalist id=\"browsers\">\n  <option value=\"Chrome\">\n  <option value=\"Firefox\">\n</datalist>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-input", "html-option", "html-select"],
+    "tags": ["form", "autocomplete"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-meter",
+    "slug": "meter",
+    "category": "html",
+    "name": "<meter>",
+    "title": "Thẻ <meter> – Thước đo",
+    "summary": "Hiển thị giá trị trong một khoảng đã biết (gauge).",
+    "syntax": "<meter value=\"0.6\" min=\"0\" max=\"1\"></meter>",
+    "description": "`<meter>` biểu thị một giá trị trong khoảng min–max, kèm các ngưỡng low/high/optimum. Khác với `<progress>` (tiến trình tác vụ), meter dùng cho thước đo như dung lượng, điểm số.",
+    "values": [
+      { "name": "value", "desc": "Giá trị hiện tại." },
+      { "name": "min", "desc": "Giá trị nhỏ nhất." },
+      { "name": "max", "desc": "Giá trị lớn nhất." },
+      { "name": "low", "desc": "Ngưỡng thấp." },
+      { "name": "high", "desc": "Ngưỡng cao." },
+      { "name": "optimum", "desc": "Giá trị tối ưu." }
+    ],
+    "examples": [
+      { "title": "Dung lượng ổ đĩa", "language": "html", "code": "<meter value=\"0.8\" low=\"0.5\" high=\"0.9\" optimum=\"0.2\"></meter>" }
+    ],
+    "browserSupport": "All modern browsers",
+    "related": ["html-progress", "html-input"],
+    "tags": ["form", "ui", "data"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-noscript",
+    "slug": "noscript",
+    "category": "html",
+    "name": "<noscript>",
+    "title": "Thẻ <noscript> – Nội dung dự phòng",
+    "summary": "Hiển thị nội dung thay thế khi JavaScript bị tắt.",
+    "syntax": "<noscript>Cần bật JavaScript để dùng tính năng này.</noscript>",
+    "description": "`<noscript>` chứa nội dung hiển thị khi trình duyệt không hỗ trợ hoặc đã tắt JavaScript. Hành vi khác nhau tùy vị trí trong `<head>` hay `<body>`.",
+    "values": [],
+    "examples": [
+      { "title": "Thông báo", "language": "html", "code": "<noscript>\n  <p>Vui lòng bật JavaScript để tiếp tục.</p>\n</noscript>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-script", "html-meta"],
+    "tags": ["script", "fallback"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-thead",
+    "slug": "thead",
+    "category": "html",
+    "name": "<thead>",
+    "title": "Thẻ <thead> – Đầu bảng",
+    "summary": "Nhóm các hàng tiêu đề ở đầu bảng.",
+    "syntax": "<table>\n  <thead><tr><th>Tiêu đề</th></tr></thead>\n</table>",
+    "description": "`<thead>` nhóm các hàng tạo thành phần đầu của bảng, thường chứa `<th>`. Kết hợp với `<tbody>` và `<tfoot>`.",
+    "values": [],
+    "examples": [
+      { "title": "Bảng có thead", "language": "html", "code": "<table>\n  <thead><tr><th scope=\"col\">Tên</th></tr></thead>\n  <tbody><tr><td>An</td></tr></tbody>\n</table>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-table", "html-tbody", "html-th", "html-tr"],
+    "tags": ["table", "semantics"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-tbody",
+    "slug": "tbody",
+    "category": "html",
+    "name": "<tbody>",
+    "title": "Thẻ <tbody> – Thân bảng",
+    "summary": "Nhóm các hàng dữ liệu chính của bảng.",
+    "syntax": "<tbody><tr><td>Dữ liệu</td></tr></tbody>",
+    "description": "`<tbody>` nhóm các hàng chứa dữ liệu trong `<table>`. Trình duyệt tự tạo tbody nếu không khai báo rõ.",
+    "values": [],
+    "examples": [
+      { "title": "Thân bảng", "language": "html", "code": "<tbody>\n  <tr><td>HTML</td><td>53 mục</td></tr>\n  <tr><td>CSS</td><td>61 mục</td></tr>\n</tbody>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-table", "html-thead", "html-tr"],
+    "tags": ["table", "semantics"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-tr",
+    "slug": "tr",
+    "category": "html",
+    "name": "<tr>",
+    "title": "Thẻ <tr> – Hàng bảng",
+    "summary": "Đại diện cho một hàng trong bảng.",
+    "syntax": "<tr><td>Ô 1</td><td>Ô 2</td></tr>",
+    "description": "`<tr>` (table row) chứa các ô `<td>` hoặc `<th>` tạo thành một hàng trong `<table>`.",
+    "values": [],
+    "examples": [
+      { "title": "Hàng dữ liệu", "language": "html", "code": "<tr>\n  <th scope=\"row\">HTML</th>\n  <td>Ngôn ngữ đánh dấu</td>\n</tr>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-table", "html-td", "html-th", "html-thead"],
+    "tags": ["table", "semantics"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-cite",
+    "slug": "cite",
+    "category": "html",
+    "name": "<cite>",
+    "title": "Thẻ <cite> – Trích dẫn nguồn",
+    "summary": "Đánh dấu tên tác phẩm hoặc nguồn được trích dẫn.",
+    "syntax": "<cite>Tên tài liệu</cite>",
+    "description": "`<cite>` biểu thị tiêu đề của một tác phẩm (sách, bài báo, trang web...) được nhắc tới. Khác với `<q>`/`blockquote` (nội dung trích), cite là tên nguồn.",
+    "values": [],
+    "examples": [
+      { "title": "Tham chiếu", "language": "html", "code": "<p>Xem thêm trong <cite>MDN Web Docs</cite>.</p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-q", "html-blockquote"],
+    "tags": ["text", "quote"],
+    "updatedAt": "2025-01-01"
+  },
+  {
+    "id": "html-samp",
+    "slug": "samp",
+    "category": "html",
+    "name": "<samp>",
+    "title": "Thẻ <samp> – Kết quả mẫu",
+    "summary": "Đánh dấu output mẫu từ một chương trình.",
+    "syntax": "<samp>Kết quả xuất ra</samp>",
+    "description": "`<samp>` (sample output) biểu thị văn bản là kết quả của một chương trình, thường dùng với `<kbd>` để mô tả thao tác và kết quả.",
+    "values": [],
+    "examples": [
+      { "title": "Kết quả lệnh", "language": "html", "code": "<p>Gõ <kbd>ver</kbd> → <samp>Windows 11</samp></p>" }
+    ],
+    "browserSupport": "All browsers",
+    "related": ["html-kbd", "html-code"],
+    "tags": ["text", "code"],
+    "updatedAt": "2025-01-01"
+  }
+]
